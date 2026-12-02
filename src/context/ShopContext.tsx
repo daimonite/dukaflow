@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useState, useEffect } from 'react';
 import {
   Product,
   Customer,
@@ -36,6 +36,7 @@ import {
   initialCashRegister
 } from '../data/seedData';
 import { Language, translations } from '../utils/translations';
+import { translateUi } from '../utils/uiText';
 import { shopDateKey } from '../utils/shopTime';
 import { useAuth } from './AuthContext';
 import { useSync } from './SyncContext';
@@ -52,6 +53,10 @@ interface ShopContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: typeof translations['sw'];
+  /** Inline bilingual text: tt('Kiswahili', 'English'). */
+  tt: (sw: string, en: string) => string;
+  /** Translates a Swahili UI string to the active language. */
+  tx: (text: string) => string;
   currentRole: UserRole;
   setCurrentRole: (role: UserRole) => void;
   currentUser: { name: string; role: UserRole };
@@ -439,6 +444,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const t = translations[language];
+  const tt = useCallback((sw: string, en: string) => (language === 'sw' ? sw : en), [language]);
+  const tx = useCallback((text: string) => translateUi(text, language), [language]);
 
   // Audit Log helper
   const addAuditEntry = (entry: Omit<AuditLogEntry, 'id' | 'at' | 'user_name' | 'user_role'>) => {
@@ -1489,6 +1496,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         language,
         setLanguage,
         t,
+        tt,
+        tx,
         currentRole,
         setCurrentRole,
         currentUser,

@@ -12,7 +12,8 @@ interface AuthContextValue {
   cloudStatus: 'idle' | 'saving' | 'saved' | 'offline' | 'error';
   setCloudStatus: (status: AuthContextValue['cloudStatus']) => void;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
+  /** Resolves true when the account is signed in already (confirmation off). */
+  signUp: (email: string, password: string) => Promise<boolean>;
   resendConfirmation: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -68,12 +69,13 @@ export const AuthProvider: React.FC<React.PropsWithChildren> = ({ children }) =>
     },
     signUp: async (email, password) => {
       if (!supabase) throw new Error('Supabase settings are missing.');
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
         ...(redirectOptions ? { options: redirectOptions } : {}),
       });
       if (error) throw error;
+      return Boolean(data.session);
     },
     resendConfirmation: async (email) => {
       if (!supabase) throw new Error('Supabase settings are missing.');

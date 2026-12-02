@@ -64,7 +64,8 @@ export const StockScreen: React.FC = () => {
     addPurchase,
     addOwnerDrawing,
     currentRole,
-    settings
+    settings,
+    tx,
   } = useShop();
 
 
@@ -215,7 +216,7 @@ export const StockScreen: React.FC = () => {
     if (!activeStocktakeProduct) return;
     const counted = parseFloat(physicalCountInput);
     if (isNaN(counted) || counted < 0) {
-      showToast('Weka kiasi halisi kilichohesabiwa', 'warn');
+      showToast(tx('Weka kiasi halisi kilichohesabiwa'), 'warn');
       return;
     }
 
@@ -237,7 +238,7 @@ export const StockScreen: React.FC = () => {
   // Starting and ending are separate actions, so the tally only ever belongs to one session.
   const startStocktake = () => {
     setStocktake({ startedAt: Date.now(), countedIds: [] });
-    showToast('Modi ya Hesabu ya Stoo imewashwa', 'info');
+    showToast(tx('Modi ya Hesabu ya Stoo imewashwa'), 'info');
   };
 
   const endStocktake = () => setStocktake(null);
@@ -247,11 +248,11 @@ export const StockScreen: React.FC = () => {
     if (!editPriceProduct) return;
     const priceNum = parseFloat(newPriceInput);
     if (isNaN(priceNum) || priceNum <= 0) {
-      showToast('Weka bei sahihi ya kuuza', 'warn');
+      showToast(tx('Weka bei sahihi ya kuuza'), 'warn');
       return;
     }
     if (!priceChangeReason.trim()) {
-      showToast('Tafadhali taja sababu ya kubadilisha bei kwa kumbukumbu', 'warn');
+      showToast(tx('Tafadhali taja sababu ya kubadilisha bei kwa kumbukumbu'), 'warn');
       return;
     }
 
@@ -301,13 +302,13 @@ export const StockScreen: React.FC = () => {
   // Submit Receive Stock
   const handleConfirmReceive = () => {
     if (!receiveProductId) {
-      showToast('Chagua bidhaa', 'warn');
+      showToast(tx('Chagua bidhaa'), 'warn');
       return;
     }
     const qty = parseFloat(receiveQuantity);
     const cost = parseFloat(receiveUnitCost);
     if (isNaN(qty) || qty <= 0 || isNaN(cost) || cost <= 0) {
-      showToast('Weka kiasi na bei sahihi ya kupokea', 'warn');
+      showToast(tx('Weka kiasi na bei sahihi ya kupokea'), 'warn');
       return;
     }
 
@@ -338,12 +339,12 @@ export const StockScreen: React.FC = () => {
   // Submit Personal Drawing
   const handleConfirmDrawing = () => {
     if (!drawingProductId) {
-      showToast('Chagua bidhaa ya matumizi binafsi', 'warn');
+      showToast(tx('Chagua bidhaa ya matumizi binafsi'), 'warn');
       return;
     }
     const qty = parseFloat(drawingQty);
     if (isNaN(qty) || qty <= 0) {
-      showToast('Weka kiasi sahihi', 'warn');
+      showToast(tx('Weka kiasi sahihi'), 'warn');
       return;
     }
 
@@ -377,7 +378,7 @@ export const StockScreen: React.FC = () => {
   // Submit Add Product
   const handleConfirmAddProduct = () => {
     if (!newName.trim()) {
-      showToast('Weka jina la bidhaa', 'warn');
+      showToast(tx('Weka jina la bidhaa'), 'warn');
       return;
     }
     const sellPrice = parseFloat(newSellPrice);
@@ -386,7 +387,7 @@ export const StockScreen: React.FC = () => {
     const reorder = parseFloat(newReorderLevel) || defaultReorderLevel(stockQty);
 
     if (isNaN(sellPrice) || sellPrice <= 0) {
-      showToast('Weka bei sahihi ya kuuza', 'warn');
+      showToast(tx('Weka bei sahihi ya kuuza'), 'warn');
       return;
     }
 
@@ -449,7 +450,7 @@ export const StockScreen: React.FC = () => {
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
                 <h1 className="font-display font-bold text-base text-gray-900 tracking-tight">
-                  Stoo & Hesabu (DukaSmart Inventory)
+                  {tx('Stoo & Hesabu (DukaSmart Inventory)')}
                 </h1>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-gray-500">
@@ -485,7 +486,7 @@ export const StockScreen: React.FC = () => {
                 <Package className="w-4 h-4" />
               </div>
               <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-700">
-                Thamani ya Stoo (Stock Valuation)
+                {tx('Thamani ya Stoo (Stock Valuation)')}
               </span>
             </div>
             <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">
@@ -496,22 +497,22 @@ export const StockScreen: React.FC = () => {
           {/* Main Valuation Numbers */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
             <div className="bg-gray-50 border border-emerald-100/80 p-3.5 rounded-xl shadow-2xs">
-              <p className="text-xs text-gray-500 font-medium">Gharama ya Ununuzi (Cost)</p>
+              <p className="text-xs text-gray-500 font-medium">{tx('Gharama ya Ununuzi (Cost)')}</p>
               <p className="font-display text-xl sm:text-2xl font-bold text-gray-900 mt-1">
                 {formatTsh(totalPurchaseCost)}
               </p>
               <span className="text-[11px] text-gray-500 flex items-center gap-1 mt-1 font-medium">
-                <Store className="w-3.5 h-3.5 text-emerald-600" /> Bei ya Jumla (Jumla ya Mtaji Uliopo)
+                <Store className="w-3.5 h-3.5 text-emerald-600" /> {tx('Bei ya Jumla (Jumla ya Mtaji Uliopo)')}
               </span>
             </div>
 
             <div className="bg-emerald-50/50 border border-emerald-100/80 p-3.5 rounded-xl shadow-2xs">
-              <p className="text-xs text-gray-500 font-medium">Mauzo Yanayotarajiwa (Retail)</p>
+              <p className="text-xs text-gray-500 font-medium">{tx('Mauzo Yanayotarajiwa (Retail)')}</p>
               <p className="font-display text-xl sm:text-2xl font-bold text-emerald-800 mt-1">
                 {formatTsh(totalExpectedSales)}
               </p>
               <span className="text-[11px] text-emerald-700 flex items-center gap-1 mt-1 font-bold">
-                <TrendingUp className="w-3.5 h-3.5" /> Thamani ya Rejareja (Mapato Yote Yakitoka)
+                <TrendingUp className="w-3.5 h-3.5" /> {tx('Thamani ya Rejareja (Mapato Yote Yakitoka)')}
               </span>
             </div>
           </div>
@@ -520,9 +521,9 @@ export const StockScreen: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-emerald-500/10 border border-emerald-200/60 p-3 rounded-xl flex items-center justify-between">
               <div>
-                <span className="text-xs text-emerald-900 font-medium">Kiwango cha Faida (Projected Margin)</span>
+                <span className="text-xs text-emerald-900 font-medium">{tx('Kiwango cha Faida (Projected Margin)')}</span>
                 <p className="text-[11px] text-emerald-700 mt-0.5">
-                  Faida ya Jumla: <span className="font-bold">{formatTsh(Math.max(0, totalExpectedSales - totalPurchaseCost))}</span>
+                  {tx('Faida ya Jumla:')} <span className="font-bold">{formatTsh(Math.max(0, totalExpectedSales - totalPurchaseCost))}</span>
                 </p>
               </div>
               <span className="font-display text-xl font-bold text-emerald-600">
@@ -542,10 +543,12 @@ export const StockScreen: React.FC = () => {
                 <AlertTriangle className={`w-5 h-5 ${filterLowStockOnly ? 'text-white' : 'text-red-500'}`} />
                 <div>
                   <span className="text-xs font-bold block">
-                    {lowStockProducts.length > 0 ? `${lowStockProducts.length} Bidhaa Ziko Chini` : 'Hakuna Bidhaa Iliyo Chini'}
+                    {lowStockProducts.length > 0
+                      ? `${lowStockProducts.length} ${tx('Bidhaa Ziko Chini')}`
+                      : tx('Hakuna Bidhaa Iliyo Chini')}
                   </span>
                   <span className={`text-[11px] ${filterLowStockOnly ? 'text-red-100' : 'text-red-600'}`}>
-                    {filterLowStockOnly ? 'Bofya kuona bidhaa zote' : 'Bofya kuchuja bidhaa zilizopungua'}
+                    {filterLowStockOnly ? tx('Bofya kuona bidhaa zote') : tx('Bofya kuchuja bidhaa zilizopungua')}
                   </span>
                 </div>
               </div>
@@ -563,8 +566,8 @@ export const StockScreen: React.FC = () => {
               className="flex flex-col items-center justify-center p-3 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-2xl shadow-sm hover:shadow-md active:scale-98 transition-all text-center min-h-[64px]"
             >
               <Truck className="w-5 h-5 mb-1" />
-              <span className="text-xs font-bold leading-tight">Ingiza Mzigo</span>
-              <span className="text-[10px] text-emerald-100 leading-tight">Pokea bidhaa toka wauzaji</span>
+              <span className="text-xs font-bold leading-tight">{tx('Ingiza Mzigo')}</span>
+              <span className="text-[10px] text-emerald-100 leading-tight">{tx('Pokea bidhaa toka wauzaji')}</span>
             </button>
 
             {/* Stocktake Toggle */}
@@ -582,7 +585,7 @@ export const StockScreen: React.FC = () => {
                   <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                 )}
               </div>
-              <span className="text-xs font-bold leading-tight">Hesabu Stoo</span>
+              <span className="text-xs font-bold leading-tight">{tx('Hesabu Stoo')}</span>
               <span className="text-[10px] text-gray-500 leading-tight">
                 {isStocktakeMode ? `${countedCount}/${products.length} imehesabiwa` : 'Linganisha na mizani'}
               </span>
@@ -599,8 +602,8 @@ export const StockScreen: React.FC = () => {
               className="flex flex-col items-center justify-center p-3 bg-white border border-emerald-100 hover:bg-emerald-50/50 text-gray-800 rounded-2xl active:scale-98 transition-all text-center min-h-[64px]"
             >
               <ShoppingBag className="w-5 h-5 text-emerald-600 mb-1" />
-              <span className="text-xs font-bold leading-tight">Matumizi Binafsi</span>
-              <span className="text-[10px] text-gray-500 leading-tight">Vitu vya nyumbani (Cost)</span>
+              <span className="text-xs font-bold leading-tight">{tx('Matumizi Binafsi')}</span>
+              <span className="text-[10px] text-gray-500 leading-tight">{tx('Vitu vya nyumbani (Cost)')}</span>
             </button>
 
             {/* Add New Product */}
@@ -609,8 +612,8 @@ export const StockScreen: React.FC = () => {
               className="flex flex-col items-center justify-center p-3 bg-white border border-emerald-100 hover:bg-emerald-50/50 text-gray-800 rounded-2xl active:scale-98 transition-all text-center min-h-[64px]"
             >
               <Plus className="w-5 h-5 text-emerald-600 mb-1" />
-              <span className="text-xs font-bold leading-tight">Ongeza Bidhaa</span>
-              <span className="text-[10px] text-gray-500 leading-tight">Sajili bidhaa mpya</span>
+              <span className="text-xs font-bold leading-tight">{tx('Ongeza Bidhaa')}</span>
+              <span className="text-[10px] text-gray-500 leading-tight">{tx('Sajili bidhaa mpya')}</span>
             </button>
 
             {/* Bulk add from a business-type catalogue */}
@@ -619,8 +622,8 @@ export const StockScreen: React.FC = () => {
               className="flex flex-col items-center justify-center p-3 bg-white border border-emerald-100 hover:bg-emerald-50/50 text-gray-800 rounded-2xl active:scale-98 transition-all text-center min-h-[64px]"
             >
               <Layers className="w-5 h-5 text-emerald-600 mb-1" />
-              <span className="text-xs font-bold leading-tight">Orodha ya Aina</span>
-              <span className="text-[10px] text-gray-500 leading-tight">Chagua bidhaa kwa mkupuo</span>
+              <span className="text-xs font-bold leading-tight">{tx('Orodha ya Aina')}</span>
+              <span className="text-[10px] text-gray-500 leading-tight">{tx('Chagua bidhaa kwa mkupuo')}</span>
             </button>
           </div>
         </section>
@@ -635,11 +638,11 @@ export const StockScreen: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold">
-                    Hesabu ya Stoo Inaendelea — {countedCount} kati ya {products.length}
+                    {tx('Hesabu ya Stoo Inaendelea')} — {countedCount} {tx('kati ya')} {products.length}
                   </p>
                   <p className="text-[11px] text-amber-100">
-                    Bofya <b>&quot;Hesabu / Pima&quot;</b> kwenye bidhaa kurekodi kiasi halisi; zilizohesabiwa zina alama ya kijani.
-                    {' · '}imeanza{' '}
+                    {tx('Bofya')} <b>&quot;{tx('Hesabu / Pima')}&quot;</b> {tx('kwenye bidhaa kurekodi kiasi halisi; zilizohesabiwa zina alama ya kijani.')}
+                    {' · '}{tx('imeanza')}{' '}
                     {new Date(stocktake.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </p>
                   <div className="mt-1.5 h-1 rounded-full bg-white/25 overflow-hidden">
@@ -652,7 +655,7 @@ export const StockScreen: React.FC = () => {
               </div>
               <button
                 onClick={endStocktake}
-                title="Maliza hesabu"
+                title={tx('Maliza hesabu')}
                 className="p-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors flex-shrink-0"
               >
                 <X className="w-4 h-4" />
@@ -670,13 +673,13 @@ export const StockScreen: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Tafuta bidhaa kwa jina au barcode..."
+                placeholder={tx('Tafuta bidhaa kwa jina au barcode...')}
                 className="w-full h-11 pl-10 pr-11 bg-white border border-emerald-100 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 shadow-2xs"
               />
               <button
                 onClick={handleMockBarcodeScan}
                 className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-emerald-600 transition-colors"
-                title="Soma Barcode"
+                title={tx('Soma Barcode')}
               >
                 <Scan className="w-4 h-4" />
               </button>
@@ -689,10 +692,10 @@ export const StockScreen: React.FC = () => {
                   ? 'bg-red-500 border-red-500 text-white'
                   : 'bg-white border-emerald-100 hover:bg-emerald-50 text-gray-700'
               }`}
-              title="Chuja Zilizopungua"
+              title={tx('Chuja Zilizopungua')}
             >
               <SlidersHorizontal className="w-4 h-4" />
-              <span className="hidden sm:inline">Chuja</span>
+              <span className="hidden sm:inline">{tx('Chuja')}</span>
             </button>
           </div>
 
@@ -722,8 +725,8 @@ export const StockScreen: React.FC = () => {
           {filteredProducts.length === 0 ? (
             <div className="bg-white rounded-2xl p-8 text-center border border-dashed border-emerald-200">
               <Package className="w-12 h-12 text-emerald-300 mx-auto mb-2" />
-              <h3 className="font-bold text-gray-700">Hakuna bidhaa inayolingana</h3>
-              <p className="text-xs text-gray-500 mt-1">Jaribu kubadili jina au kategoria kwenye kichujio.</p>
+              <h3 className="font-bold text-gray-700">{tx('Hakuna bidhaa inayolingana')}</h3>
+              <p className="text-xs text-gray-500 mt-1">{tx('Jaribu kubadili jina au kategoria kwenye kichujio.')}</p>
             </div>
           ) : (
             filteredProducts.map(prod => {
@@ -778,7 +781,7 @@ export const StockScreen: React.FC = () => {
                             </span>
                           ) : (
                             <span className="px-2 py-0.5 rounded-full font-bold text-[10px] bg-emerald-100 text-emerald-800">
-                              Stoo ya Kutosha
+                              {tx('Stoo ya Kutosha')}
                             </span>
                           )}
                           {isStocktakeMode && (
@@ -807,7 +810,7 @@ export const StockScreen: React.FC = () => {
                         setPriceChangeReason('');
                       }}
                       className="w-8 h-8 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 transition-colors"
-                      title="Badili Bei"
+                      title={tx('Badili Bei')}
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -816,7 +819,7 @@ export const StockScreen: React.FC = () => {
                   {/* Quantity & Stock Valuation Strip */}
                   <div className="mt-3 bg-gray-50 border border-emerald-100/70 rounded-xl p-3">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-xs text-gray-500 font-medium">Kiasi Kilichopo Stoo:</span>
+                      <span className="text-xs text-gray-500 font-medium">{tx('Kiasi Kilichopo Stoo:')}</span>
                       <div className="text-right">
                         <span className="font-display text-lg sm:text-xl font-extrabold text-gray-900">
                           {formatQty(prod.stock_qty)}
@@ -825,22 +828,22 @@ export const StockScreen: React.FC = () => {
                       </div>
                     </div>
                     <div className="mt-1 flex items-center justify-between text-[11px] text-gray-500">
-                      <span>Thamani ya stoo: <b className="text-gray-800">{formatTsh(stockValue)}</b></span>
-                      <span>Kiwango cha kuagiza: <b className="text-amber-700">{formatQty(prod.reorder_level)} {prod.base_unit}</b></span>
+                      <span>{tx('Thamani ya stoo:')} <b className="text-gray-800">{formatTsh(stockValue)}</b></span>
+                      <span>{tx('Kiwango cha kuagiza:')} <b className="text-amber-700">{formatQty(prod.reorder_level)} {prod.base_unit}</b></span>
                     </div>
                   </div>
 
                   {/* Dual Pricing Boxes: Cost vs Retail */}
                   <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs">
                     <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100">
-                      <span className="text-gray-500 block text-[11px]">WAC Bei ya Kununua:</span>
+                      <span className="text-gray-500 block text-[11px]">{tx('WAC Bei ya Kununua:')}</span>
                       <span className="font-display font-bold text-gray-900 text-sm">
                         {formatTsh(prod.avg_cost)} <span className="text-[10px] text-gray-500 font-normal">/{prod.base_unit}</span>
                       </span>
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100/80">
-                      <span className="text-emerald-800 block text-[11px] font-medium">Bei ya Rejareja:</span>
+                      <span className="text-emerald-800 block text-[11px] font-medium">{tx('Bei ya Rejareja:')}</span>
                       <span className="font-display font-bold text-emerald-600 text-sm">
                         {formatTsh(prod.sell_price)} <span className="text-[10px] text-gray-500 font-normal">/{prod.base_unit}</span>
                       </span>
@@ -878,7 +881,7 @@ export const StockScreen: React.FC = () => {
                           className="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-xs active:scale-95 transition-all"
                         >
                           <Truck className="w-3.5 h-3.5" />
-                          Agiza Sasa
+                          {tx('Agiza Sasa')}
                         </button>
                       )}
 
@@ -887,7 +890,7 @@ export const StockScreen: React.FC = () => {
                         className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs active:scale-95 transition-all cursor-pointer"
                       >
                         <Scale className="w-3.5 h-3.5" />
-                        Hesabu / Pima
+                        {tx('Hesabu / Pima')}
                       </button>
                     </div>
                   </div>
@@ -915,9 +918,9 @@ export const StockScreen: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-display font-bold text-base text-gray-900">
-                    Hesabu ya Stoo & Mizani
+                    {tx('Hesabu ya Stoo & Mizani')}
                   </h3>
-                  <p className="text-xs text-gray-500">Linganisha kiasi kilichopo kwenye rafu/stoo</p>
+                  <p className="text-xs text-gray-500">{tx('Linganisha kiasi kilichopo kwenye rafu/stoo')}</p>
                 </div>
               </div>
               <button
@@ -937,7 +940,7 @@ export const StockScreen: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs text-gray-600 pt-1">
-                <span>Kiasi Kinachotarajiwa kwenye Mfumo:</span>
+                <span>{tx('Kiasi Kinachotarajiwa kwenye Mfumo:')}</span>
                 <span className="font-display font-extrabold text-gray-900 text-sm">
                   {formatQty(activeStocktakeProduct.stock_qty)} {activeStocktakeProduct.base_unit}
                 </span>
@@ -950,7 +953,7 @@ export const StockScreen: React.FC = () => {
             {/* Physical Count Input with tactile steppers */}
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1.5">
-                Kiasi Halisi Kilichohesabiwa (Physical Count):
+                {tx('Kiasi Halisi Kilichohesabiwa (Physical Count):')}
               </label>
               <div className="relative">
                 <input
@@ -1030,13 +1033,13 @@ export const StockScreen: React.FC = () => {
                 return (
                   <div className="bg-red-50 border border-red-200 p-3.5 rounded-2xl flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-red-900 block">Tofauti ya Stoo (Pungufu):</span>
+                      <span className="text-xs font-bold text-red-900 block">{tx('Tofauti ya Stoo (Pungufu):')}</span>
                       <span className="font-display font-extrabold text-red-600 text-base">
                         {diff.toFixed(3)} {activeStocktakeProduct.base_unit}
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[11px] text-red-700 block font-medium">Hasara ya Kifedha:</span>
+                      <span className="text-[11px] text-red-700 block font-medium">{tx('Hasara ya Kifedha:')}</span>
                       <span className="font-display font-extrabold text-red-600 text-base">
                         -{formatTsh(varianceValue)}
                       </span>
@@ -1047,13 +1050,13 @@ export const StockScreen: React.FC = () => {
                 return (
                   <div className="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-emerald-900 block">Tofauti ya Stoo (Ziada):</span>
+                      <span className="text-xs font-bold text-emerald-900 block">{tx('Tofauti ya Stoo (Ziada):')}</span>
                       <span className="font-display font-extrabold text-emerald-600 text-base">
                         +{diff.toFixed(3)} {activeStocktakeProduct.base_unit}
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[11px] text-emerald-700 block font-medium">Thamani ya Ziada:</span>
+                      <span className="text-[11px] text-emerald-700 block font-medium">{tx('Thamani ya Ziada:')}</span>
                       <span className="font-display font-extrabold text-emerald-600 text-base">
                         +{formatTsh(varianceValue)}
                       </span>
@@ -1063,8 +1066,8 @@ export const StockScreen: React.FC = () => {
               } else {
                 return (
                   <div className="bg-gray-50 border border-gray-200 p-3 rounded-2xl flex items-center justify-between">
-                    <span className="text-xs font-bold text-gray-700">Tofauti: 0.000 (Hesabu inalingana)</span>
-                    <span className="text-xs font-extrabold text-emerald-700">Hakuna hasara wala ziada</span>
+                    <span className="text-xs font-bold text-gray-700">{tx('Tofauti: 0.000 (Hesabu inalingana)')}</span>
+                    <span className="text-xs font-extrabold text-emerald-700">{tx('Hakuna hasara wala ziada')}</span>
                   </div>
                 );
               }
@@ -1080,22 +1083,22 @@ export const StockScreen: React.FC = () => {
                 onChange={e => setShrinkageReason(e.target.value)}
                 className="w-full h-11 px-3 bg-white border border-gray-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
               >
-                <option value="Kuharibika / Kumwagika (Spillage/Spoilage)">Kuharibika / Kumwagika (Spillage / Spoilage)</option>
-                <option value="Wizi / Kupotea (Theft / Lost)">Wizi / Kupotea (Theft / Lost)</option>
-                <option value="Kipimo cha Kupimia / Loose Sales Margin (Scale Variance)">Kipimo cha Kupimia / Loose Sales Margin</option>
-                <option value="Hitilafu ya Kuhesabu Awali (Counting Error)">Hitilafu ya Kuhesabu Awali (Counting Error)</option>
-                <option value="Zawadi kwa Wateja (Promo / Customer Gift)">Zawadi kwa Wateja (Promo / Customer Gift)</option>
-                <option value="Nyinginezo (Other)">Nyinginezo (Other)</option>
+                <option value="Kuharibika / Kumwagika (Spillage/Spoilage)">{tx('Kuharibika / Kumwagika (Spillage / Spoilage)')}</option>
+                <option value="Wizi / Kupotea (Theft / Lost)">{tx('Wizi / Kupotea (Theft / Lost)')}</option>
+                <option value="Kipimo cha Kupimia / Loose Sales Margin (Scale Variance)">{tx('Kipimo cha Kupimia / Loose Sales Margin')}</option>
+                <option value="Hitilafu ya Kuhesabu Awali (Counting Error)">{tx('Hitilafu ya Kuhesabu Awali (Counting Error)')}</option>
+                <option value="Zawadi kwa Wateja (Promo / Customer Gift)">{tx('Zawadi kwa Wateja (Promo / Customer Gift)')}</option>
+                <option value="Nyinginezo (Other)">{tx('Nyinginezo (Other)')}</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Maelezo ya Ziada (Hiari):</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Maelezo ya Ziada (Hiari):')}</label>
               <input
                 type="text"
                 value={stocktakeNote}
                 onChange={e => setStocktakeNote(e.target.value)}
-                placeholder="Mfano: Mfuko ulipasuka wakati wa kushusha mzigo..."
+                placeholder={tx('Mfano: Mfuko ulipasuka wakati wa kushusha mzigo...')}
                 className="w-full h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs"
               />
             </div>
@@ -1107,7 +1110,7 @@ export const StockScreen: React.FC = () => {
                 onClick={handleCloseStocktake}
                 className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs transition-colors"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="button"
@@ -1115,7 +1118,7 @@ export const StockScreen: React.FC = () => {
                 className="flex-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                Thibitisha & Hifadhi Hesabu
+                {tx('Thibitisha & Hifadhi Hesabu')}
               </button>
             </div>
           </div>
@@ -1138,8 +1141,8 @@ export const StockScreen: React.FC = () => {
                   <Edit3 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-base text-gray-900">Badili Bei ya Kuuza</h3>
-                  <p className="text-xs text-gray-500">Marekebisho yataathiri mauzo yajayo pekee</p>
+                  <h3 className="font-display font-bold text-base text-gray-900">{tx('Badili Bei ya Kuuza')}</h3>
+                  <p className="text-xs text-gray-500">{tx('Marekebisho yataathiri mauzo yajayo pekee')}</p>
                 </div>
               </div>
               <button
@@ -1161,25 +1164,25 @@ export const StockScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Bei Mpya ya Rejareja (TSh):</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Bei Mpya ya Rejareja (TSh):')}</label>
               <input
                 type="number"
                 value={newPriceInput}
                 onChange={e => setNewPriceInput(e.target.value)}
                 className="w-full h-11 px-3 bg-gray-50 border-2 border-emerald-200 focus:border-emerald-500 rounded-xl font-display font-bold text-lg text-gray-900 focus:outline-none"
-                placeholder="Weka bei mpya..."
+                placeholder={tx('Weka bei mpya...')}
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1">
-                Sababu ya Kubadilisha Bei (Inahitajika kwa Ukaguzi wa Mfumo):
+                {tx('Sababu ya Kubadilisha Bei (Inahitajika kwa Ukaguzi wa Mfumo):')}
               </label>
               <input
                 type="text"
                 value={priceChangeReason}
                 onChange={e => setPriceChangeReason(e.target.value)}
-                placeholder="Mfano: Bei ya jumla Kariakoo imepanda..."
+                placeholder={tx('Mfano: Bei ya jumla Kariakoo imepanda...')}
                 className="w-full h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs"
               />
             </div>
@@ -1190,7 +1193,7 @@ export const StockScreen: React.FC = () => {
                 onClick={() => setEditPriceProduct(null)}
                 className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs transition-colors"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="button"
@@ -1198,7 +1201,7 @@ export const StockScreen: React.FC = () => {
                 className="flex-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                Hifadhi Bei Mpya
+                {tx('Hifadhi Bei Mpya')}
               </button>
             </div>
           </div>
@@ -1220,8 +1223,8 @@ export const StockScreen: React.FC = () => {
                   <Truck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-base text-gray-900">Ingiza Mzigo Stoo (Receive Stock)</h3>
-                  <p className="text-xs text-gray-500">Mfumo utahuisha Wastani wa Gharama (WAC) kiotomatiki</p>
+                  <h3 className="font-display font-bold text-base text-gray-900">{tx('Ingiza Mzigo Stoo (Receive Stock)')}</h3>
+                  <p className="text-xs text-gray-500">{tx('Mfumo utahuisha Wastani wa Gharama (WAC) kiotomatiki')}</p>
                 </div>
               </div>
               <button
@@ -1234,7 +1237,7 @@ export const StockScreen: React.FC = () => {
 
             {/* Select Product */}
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Chagua Bidhaa:</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Chagua Bidhaa:')}</label>
               <select
                 value={receiveProductId}
                 onChange={e => {
@@ -1267,7 +1270,7 @@ export const StockScreen: React.FC = () => {
             {/* Supplier & Invoice */}
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Msambazaji (Supplier):</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Msambazaji (Supplier):')}</label>
                 <select
                   value={receiveSupplierId}
                   onChange={e => setReceiveSupplierId(e.target.value)}
@@ -1282,7 +1285,7 @@ export const StockScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Namba ya Risiti / Ankara:</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Namba ya Risiti / Ankara:')}</label>
                 <input
                   type="text"
                   value={receiveInvoiceNo}
@@ -1299,7 +1302,7 @@ export const StockScreen: React.FC = () => {
               if (!selectedProd) return null;
               return (
                 <div className="space-y-2">
-                  <label className="block text-xs font-bold text-gray-700">Aina ya Kifurushi Kilichopokelewa:</label>
+                  <label className="block text-xs font-bold text-gray-700">{tx('Aina ya Kifurushi Kilichopokelewa:')}</label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                     <button
                       type="button"
@@ -1344,7 +1347,7 @@ export const StockScreen: React.FC = () => {
             {/* Qty & Cost */}
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Idadi ya Vifurushi:</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Idadi ya Vifurushi:')}</label>
                 <input
                   type="number"
                   step="any"
@@ -1356,7 +1359,7 @@ export const StockScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Bei ya Kununulia Kila Kifurushi (TSh):</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Bei ya Kununulia Kila Kifurushi (TSh):')}</label>
                 <input
                   type="number"
                   value={receiveUnitCost}
@@ -1378,13 +1381,13 @@ export const StockScreen: React.FC = () => {
               return (
                 <div className="bg-gray-50 border border-emerald-100 p-3 rounded-2xl flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-gray-500 block">Jumla ya Malipo ya Mzigo:</span>
+                    <span className="text-gray-500 block">{tx('Jumla ya Malipo ya Mzigo:')}</span>
                     <span className="font-display font-bold text-emerald-600 text-base">
                       {formatTsh(tot)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-gray-500 block">Stoo Itaongezeka:</span>
+                    <span className="text-gray-500 block">{tx('Stoo Itaongezeka:')}</span>
                     <span className="font-display font-bold text-emerald-700 text-base">
                       +{totalBaseUnits.toFixed(2)} {selectedProd?.base_unit || ''}
                     </span>
@@ -1399,7 +1402,7 @@ export const StockScreen: React.FC = () => {
                 onClick={() => setShowReceiveModal(false)}
                 className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs transition-colors"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="button"
@@ -1407,7 +1410,7 @@ export const StockScreen: React.FC = () => {
                 className="flex-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                Ingiza Mzigo Stoo
+                {tx('Ingiza Mzigo Stoo')}
               </button>
             </div>
           </div>
@@ -1428,8 +1431,8 @@ export const StockScreen: React.FC = () => {
                   <ShoppingBag className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-base text-gray-900">Matumizi Binafsi (Personal Use)</h3>
-                  <p className="text-xs text-gray-500">Inapunguzwa kwa gharama ya ununuzi bila kuhesabiwa kama hasara</p>
+                  <h3 className="font-display font-bold text-base text-gray-900">{tx('Matumizi Binafsi (Personal Use)')}</h3>
+                  <p className="text-xs text-gray-500">{tx('Inapunguzwa kwa gharama ya ununuzi bila kuhesabiwa kama hasara')}</p>
                 </div>
               </div>
               <button
@@ -1441,7 +1444,7 @@ export const StockScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Chagua Bidhaa:</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Chagua Bidhaa:')}</label>
               <select
                 value={drawingProductId}
                 onChange={e => setDrawingProductId(e.target.value)}
@@ -1456,7 +1459,7 @@ export const StockScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Kiasi Kilichochukuliwa:</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Kiasi Kilichochukuliwa:')}</label>
               <input
                 type="number"
                 step="any"
@@ -1468,12 +1471,12 @@ export const StockScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Maelezo (Sababu):</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Maelezo (Sababu):')}</label>
               <input
                 type="text"
                 value={drawingNote}
                 onChange={e => setDrawingNote(e.target.value)}
-                placeholder="Mfano: Matumizi ya chakula cha mchana nyumbani..."
+                placeholder={tx('Mfano: Matumizi ya chakula cha mchana nyumbani...')}
                 className="w-full h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs"
               />
             </div>
@@ -1484,7 +1487,7 @@ export const StockScreen: React.FC = () => {
                 onClick={() => setShowDrawingsModal(false)}
                 className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs transition-colors"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="button"
@@ -1492,7 +1495,7 @@ export const StockScreen: React.FC = () => {
                 className="flex-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                Rekodi Matumizi Binafsi
+                {tx('Rekodi Matumizi Binafsi')}
               </button>
             </div>
           </div>
@@ -1513,8 +1516,8 @@ export const StockScreen: React.FC = () => {
                   <Plus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-base text-gray-900">Sajili Bidhaa Mpya</h3>
-                  <p className="text-xs text-gray-500">Weka taarifa za bidhaa mpya kwenye stoo</p>
+                  <h3 className="font-display font-bold text-base text-gray-900">{tx('Sajili Bidhaa Mpya')}</h3>
+                  <p className="text-xs text-gray-500">{tx('Weka taarifa za bidhaa mpya kwenye stoo')}</p>
                 </div>
               </div>
               <button
@@ -1526,45 +1529,45 @@ export const StockScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Jina la Bidhaa:</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Jina la Bidhaa:')}</label>
               <input
                 type="text"
                 value={newName}
                 onChange={e => setNewName(e.target.value)}
-                placeholder="Mfano: Unga wa Dona (Azam 5kg)"
+                placeholder={tx('Mfano: Unga wa Dona (Azam 5kg)')}
                 className="w-full h-11 px-3 bg-white border border-gray-200 rounded-xl text-xs font-medium"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Kategoria:</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Kategoria:')}</label>
                 <input
                   type="text"
                   value={newCategory}
                   onChange={e => setNewCategory(e.target.value)}
-                  placeholder="Vyakula, Usafi, Nafaka..."
+                  placeholder={tx('Vyakula, Usafi, Nafaka...')}
                   className="w-full h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Kipimo cha Msingi (Base Unit):</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Kipimo cha Msingi (Base Unit):')}</label>
                 <select
                   value={newBaseUnit}
                   onChange={e => setNewBaseUnit(e.target.value as BaseUnit)}
                   className="w-full h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs font-medium"
                 >
-                  <option value="kg">Kilogramu (kg)</option>
-                  <option value="litre">Lita (litre)</option>
-                  <option value="piece">Kipande / Pakiti (piece)</option>
+                  <option value="kg">{tx('Kilogramu (kg)')}</option>
+                  <option value="litre">{tx('Lita (litre)')}</option>
+                  <option value="piece">{tx('Kipande / Pakiti (piece)')}</option>
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Bei ya Kuuza Rejareja (TSh):</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Bei ya Kuuza Rejareja (TSh):')}</label>
                 <input
                   type="number"
                   value={newSellPrice}
@@ -1575,7 +1578,7 @@ export const StockScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Bei ya Kununulia (Cost TSh):</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Bei ya Kununulia (Cost TSh):')}</label>
                 <input
                   type="number"
                   value={newCostPrice}
@@ -1588,7 +1591,7 @@ export const StockScreen: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Kiasi cha Kuanzia Stoo:</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Kiasi cha Kuanzia Stoo:')}</label>
                 <input
                   type="number"
                   step="any"
@@ -1600,23 +1603,23 @@ export const StockScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Kiwango cha Kuagiza Upya (Hiari):</label>
+                <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Kiwango cha Kuagiza Upya (Hiari):')}</label>
                 <input
                   type="number"
                   value={newReorderLevel}
                   onChange={e => setNewReorderLevel(e.target.value)}
-                  placeholder="Auto (20% ya stoo)"
+                  placeholder={tx('Auto (20% ya stoo)')}
                   className="w-full h-10 px-3 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Picha ya Bidhaa (Hiari):</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Picha ya Bidhaa (Hiari):')}</label>
               <div className="flex items-center gap-3">
                 <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-100 overflow-hidden flex items-center justify-center flex-shrink-0">
                   {newImage ? (
-                    <img src={newImage} alt="Picha ya bidhaa" className="w-full h-full object-cover" />
+                    <img src={newImage} alt={tx('Picha ya bidhaa')} className="w-full h-full object-cover" />
                   ) : (
                     <ImagePlus className="w-6 h-6 text-emerald-400" />
                   )}
@@ -1640,11 +1643,11 @@ export const StockScreen: React.FC = () => {
                   </button>
                 )}
               </div>
-              <p className="text-[10px] text-gray-400 mt-1">Picha inapunguzwa kiotomatiki kabla ya kuhifadhiwa.</p>
+              <p className="text-[10px] text-gray-400 mt-1">{tx('Picha inapunguzwa kiotomatiki kabla ya kuhifadhiwa.')}</p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">Barcode (Hiari):</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">{tx('Barcode (Hiari):')}</label>
               <input
                 type="text"
                 value={newBarcode}
@@ -1660,7 +1663,7 @@ export const StockScreen: React.FC = () => {
                 onClick={() => setShowAddModal(false)}
                 className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs transition-colors"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="button"
@@ -1668,7 +1671,7 @@ export const StockScreen: React.FC = () => {
                 className="flex-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-xs shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                Hifadhi Bidhaa Mpya
+                {tx('Hifadhi Bidhaa Mpya')}
               </button>
             </div>
           </div>

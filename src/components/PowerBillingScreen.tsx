@@ -36,7 +36,8 @@ export const PowerBillingScreen: React.FC = () => {
     updatePowerRate,
     closePowerPeriodAndRollOver,
     currentRole,
-    settings
+    settings,
+    tx,
   } = useShop();
 
   const [selectedPeriodId, setSelectedPeriodId] = useState<string>(() => {
@@ -129,7 +130,7 @@ export const PowerBillingScreen: React.FC = () => {
     if (!paymentModalData) return;
     const amt = parseFloat(paymentAmountInput);
     if (isNaN(amt) || amt <= 0) {
-      alert('Weka kiasi sahihi cha malipo.');
+      alert(tx('Weka kiasi sahihi cha malipo.'));
       return;
     }
 
@@ -192,7 +193,7 @@ export const PowerBillingScreen: React.FC = () => {
   // Close month and roll over
   const handleCloseMonth = () => {
     if (currentRole !== 'admin') {
-      alert('Kufunga mwezi na kubeba madeni mbele ni mamlaka ya Admin pekee.');
+      alert(tx('Kufunga mwezi na kubeba madeni mbele ni mamlaka ya Admin pekee.'));
       return;
     }
     const confirm = window.confirm(
@@ -216,8 +217,8 @@ export const PowerBillingScreen: React.FC = () => {
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
             <Zap className="h-6 w-6" />
           </div>
-          <h2 className="text-lg font-extrabold text-gray-900">Anza kipindi cha umeme</h2>
-          <p className="mt-2 text-sm text-gray-600">Fungua mwezi wa sasa ili uanze kuweka vipimo vya mita na malipo.</p>
+          <h2 className="text-lg font-extrabold text-gray-900">{tx('Anza kipindi cha umeme')}</h2>
+          <p className="mt-2 text-sm text-gray-600">{tx('Fungua mwezi wa sasa ili uanze kuweka vipimo vya mita na malipo.')}</p>
           <button
             onClick={() => {
               startPowerPeriod();
@@ -248,7 +249,7 @@ export const PowerBillingScreen: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            Matumizi = kipimo cha sasa − kipimo cha mwisho. Kiasi cha kulipa = matumizi × bei ya uniti.
+            {tx('Matumizi = kipimo cha sasa − kipimo cha mwisho. Kiasi cha kulipa = matumizi × bei ya uniti.')}
           </p>
         </div>
 
@@ -286,7 +287,7 @@ export const PowerBillingScreen: React.FC = () => {
             className="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
           >
             <Plus className="w-4 h-4" />
-              <span>Ongeza Duka</span>
+              <span>{tx('Ongeza Duka')}</span>
           </button>
 
           {/* Close Month Button (Admin only) */}
@@ -296,7 +297,7 @@ export const PowerBillingScreen: React.FC = () => {
               className="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs shadow-emerald-500/20 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Lock className="w-3.5 h-3.5" />
-              <span>Funga Mwezi & Beba Madeni</span>
+              <span>{tx('Funga Mwezi & Beba Madeni')}</span>
             </button>
           )}
         </div>
@@ -318,19 +319,19 @@ export const PowerBillingScreen: React.FC = () => {
 
         <div className="bg-white p-4 rounded-3xl border border-emerald-100 shadow-xs">
           <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
-            Jumla ya Ankara ya Mwezi
+            {tx('Jumla ya Ankara ya Mwezi')}
           </span>
           <div className="text-2xl font-black text-emerald-900 mt-1 font-mono">
             {formatTsh(totalBilled)}
           </div>
           <span className="text-[11px] text-gray-500 mt-0.5 block">
-            Pamoja na madeni ya nyuma
+            {tx('Pamoja na madeni ya nyuma')}
           </span>
         </div>
 
         <div className="bg-white p-4 rounded-3xl border border-emerald-100 shadow-xs">
           <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
-            Kiasi Kilichokusanywa
+            {tx('Kiasi Kilichokusanywa')}
           </span>
           <div className="text-2xl font-black text-emerald-700 mt-1 font-mono">
             {formatTsh(totalPaid)}
@@ -344,7 +345,7 @@ export const PowerBillingScreen: React.FC = () => {
           totalOutstanding > 0 ? 'bg-red-50/60 border-red-200' : 'bg-emerald-50/60 border-emerald-200'
         }`}>
           <span className="text-xs font-semibold uppercase tracking-wider block text-gray-600">
-            {t.whoOwesNow} (Madeni)
+            {t.whoOwesNow} {tx('(Madeni)')}
           </span>
           <div className={`text-2xl font-black mt-1 font-mono ${
             totalOutstanding > 0 ? 'text-red-700' : 'text-emerald-700'
@@ -352,7 +353,7 @@ export const PowerBillingScreen: React.FC = () => {
             {formatTsh(totalOutstanding)}
           </div>
           <span className="text-[11px] text-gray-600 mt-0.5 block">
-                Maduka {unpaidMembers.length} bado hayajalipa
+                {tx('Maduka')} {unpaidMembers.length} {tx('bado hayajalipa')}
           </span>
         </div>
       </div>
@@ -401,18 +402,18 @@ export const PowerBillingScreen: React.FC = () => {
           <table className="w-full text-left text-xs">
             <thead className="bg-emerald-50/40 text-gray-500 font-semibold border-b border-emerald-100">
               <tr>
-                <th className="py-3 px-4">Duka / Mpangaji</th>
-                <th className="py-3 px-3">Mita No / Chumba</th>
-                <th className="py-3 px-3 text-right">Kipimo cha Nyuma</th>
-                <th className="py-3 px-3 text-right">Kipimo cha Sasa</th>
-                <th className="py-3 px-3 text-right">Uniti (kWh)</th>
-                <th className="py-3 px-3 text-right">Bili ya Sasa</th>
-                <th className="py-3 px-3 text-right">Deni Nyuma</th>
-                <th className="py-3 px-3 text-right">Jumla ya Kulipa</th>
-                <th className="py-3 px-3 text-right">Kilicholipwa</th>
-                <th className="py-3 px-3 text-right">Baki / Salio</th>
-                <th className="py-3 px-3 text-center">Hali</th>
-                <th className="py-3 px-4 text-center">Vitendo</th>
+                <th className="py-3 px-4">{tx('Duka / Mpangaji')}</th>
+                <th className="py-3 px-3">{tx('Mita No / Chumba')}</th>
+                <th className="py-3 px-3 text-right">{tx('Kipimo cha Nyuma')}</th>
+                <th className="py-3 px-3 text-right">{tx('Kipimo cha Sasa')}</th>
+                <th className="py-3 px-3 text-right">{tx('Uniti (kWh)')}</th>
+                <th className="py-3 px-3 text-right">{tx('Bili ya Sasa')}</th>
+                <th className="py-3 px-3 text-right">{tx('Deni Nyuma')}</th>
+                <th className="py-3 px-3 text-right">{tx('Jumla ya Kulipa')}</th>
+                <th className="py-3 px-3 text-right">{tx('Kilicholipwa')}</th>
+                <th className="py-3 px-3 text-right">{tx('Baki / Salio')}</th>
+                <th className="py-3 px-3 text-center">{tx('Hali')}</th>
+                <th className="py-3 px-4 text-center">{tx('Vitendo')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -519,7 +520,7 @@ export const PowerBillingScreen: React.FC = () => {
                               setReadingInput(reading.current_reading > 0 ? reading.current_reading.toString() : '');
                             }}
                             className="p-1.5 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
-                            title="Weka Kipimo cha Mita"
+                            title={tx('Weka Kipimo cha Mita')}
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
@@ -533,7 +534,7 @@ export const PowerBillingScreen: React.FC = () => {
                               setPaymentAmountInput(reading.closing_balance > 0 ? reading.closing_balance.toString() : '');
                             }}
                             className="p-1.5 rounded-lg text-gray-600 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
-                            title="Rekodi Malipo ya Umeme"
+                            title={tx('Rekodi Malipo ya Umeme')}
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                           </button>
@@ -546,7 +547,7 @@ export const PowerBillingScreen: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-1.5 rounded-lg text-green-600 hover:bg-green-50 transition-colors"
-                            title="Tuma Ankara kwa WhatsApp"
+                            title={tx('Tuma Ankara kwa WhatsApp')}
                           >
                             <Share2 className="w-3.5 h-3.5" />
                           </a>
@@ -572,7 +573,7 @@ export const PowerBillingScreen: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
               <div>
                 <h3 className="font-extrabold text-base text-gray-900">
-                  Weka Kipimo cha Mita (Current Reading)
+                  {tx('Weka Kipimo cha Mita (Current Reading)')}
                 </h3>
                 <p className="text-xs text-gray-500">
                   Duka: <span className="font-bold text-gray-800">{readingModalData.member.name}</span> ({readingModalData.member.meter_no})
@@ -589,7 +590,7 @@ export const PowerBillingScreen: React.FC = () => {
 
             <form onSubmit={handleSaveReading} className="space-y-3.5">
               <div className="bg-gray-50 p-3 rounded-2xl border border-gray-200 text-xs">
-                <span className="text-gray-500 block">Kipimo cha Mwezi Uliopita (Last Reading):</span>
+                <span className="text-gray-500 block">{tx('Kipimo cha Mwezi Uliopita (Last Reading):')}</span>
                 <span className="font-mono font-bold text-base text-gray-800">
                   {readingModalData.reading.previous_reading} kWh
                 </span>
@@ -597,7 +598,7 @@ export const PowerBillingScreen: React.FC = () => {
 
               <div>
                 <label className="text-xs font-bold text-gray-700 block mb-1">
-                  Kipimo cha Mwezi Huu Kwenye Mita:
+                  {tx('Kipimo cha Mwezi Huu Kwenye Mita:')}
                 </label>
                 <input
                   type="number"
@@ -613,13 +614,13 @@ export const PowerBillingScreen: React.FC = () => {
               {parseFloat(readingInput) > readingModalData.reading.previous_reading && (
                 <div className="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-100 text-xs text-emerald-900 space-y-1">
                   <div className="flex justify-between">
-                    <span>Uniti zilizotumika:</span>
+                    <span>{tx('Uniti zilizotumika:')}</span>
                     <span className="font-mono font-bold">
                       {(parseFloat(readingInput) - readingModalData.reading.previous_reading).toFixed(1)} kWh
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Gharama ya mwezi huu:</span>
+                    <span>{tx('Gharama ya mwezi huu:')}</span>
                     <span className="font-mono font-bold text-emerald-950">
                       {formatTsh((parseFloat(readingInput) - readingModalData.reading.previous_reading) * activePeriod.rate_per_unit)}
                     </span>
@@ -633,13 +634,13 @@ export const PowerBillingScreen: React.FC = () => {
                   onClick={() => setReadingModalData(null)}
                   className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
                 >
-                  Ghairi
+                  {tx('Ghairi')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
-                  Hifadhi Kipimo
+                  {tx('Hifadhi Kipimo')}
                 </button>
               </div>
             </form>
@@ -658,7 +659,7 @@ export const PowerBillingScreen: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
               <div>
                 <h3 className="font-extrabold text-base text-gray-900">
-                  Rekodi Malipo ya Umeme
+                  {tx('Rekodi Malipo ya Umeme')}
                 </h3>
                 <p className="text-xs text-gray-500">
                   Duka: <span className="font-bold text-gray-800">{paymentModalData.member.name}</span> ({paymentModalData.member.meter_no})
@@ -676,7 +677,7 @@ export const PowerBillingScreen: React.FC = () => {
             <form onSubmit={handleSavePayment} className="space-y-3.5">
               <div className="bg-emerald-50/70 p-3 rounded-2xl border border-emerald-200 text-xs flex items-center justify-between">
                 <div>
-                  <span className="text-gray-600 block text-[11px] font-semibold">Anayodaiwa Mwezi Huu:</span>
+                  <span className="text-gray-600 block text-[11px] font-semibold">{tx('Anayodaiwa Mwezi Huu:')}</span>
                   <span className="font-mono font-black text-base text-emerald-900">
                     {formatTsh(paymentModalData.reading.closing_balance)}
                   </span>
@@ -688,14 +689,14 @@ export const PowerBillingScreen: React.FC = () => {
 
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-gray-700 mb-1">
-                  <label>Kiasi Kilicholipwa (TSh):</label>
+                  <label>{tx('Kiasi Kilicholipwa (TSh):')}</label>
                   {paymentAmountInput && (
                     <button
                       type="button"
                       onClick={() => setPaymentAmountInput('')}
                       className="text-[10px] text-red-600 hover:underline"
                     >
-                      Futa
+                      {tx('Futa')}
                     </button>
                   )}
                 </div>
@@ -734,7 +735,7 @@ export const PowerBillingScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1.5">Njia ya Malipo:</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1.5">{tx('Njia ya Malipo:')}</label>
                 <div className="grid grid-cols-4 gap-1.5 text-xs">
                   {(['mpesa', 'cash', 'tigopesa', 'airtel'] as PowerPayment['payment_method'][]).map(pm => (
                     <button
@@ -762,12 +763,12 @@ export const PowerBillingScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Namba ya Kumbukumbu / Reference (Hiari):</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Namba ya Kumbukumbu / Reference (Hiari):')}</label>
                 <input
                   type="text"
                   value={paymentReference}
                   onChange={e => setPaymentReference(e.target.value)}
-                  placeholder="Mf. M-Pesa Code QK8819"
+                  placeholder={tx('Mf. M-Pesa Code QK8819')}
                   className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
                 />
               </div>
@@ -778,13 +779,13 @@ export const PowerBillingScreen: React.FC = () => {
                   onClick={() => setPaymentModalData(null)}
                   className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
                 >
-                  Ghairi
+                  {tx('Ghairi')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
-                  Thibitisha Malipo
+                  {tx('Thibitisha Malipo')}
                 </button>
               </div>
             </form>
@@ -803,7 +804,7 @@ export const PowerBillingScreen: React.FC = () => {
             <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
               <Check className="w-6 h-6 stroke-[3]" />
             </div>
-            <h3 className="font-extrabold text-base text-gray-900">Malipo ya Umeme Yamerekodiwa!</h3>
+            <h3 className="font-extrabold text-base text-gray-900">{tx('Malipo ya Umeme Yamerekodiwa!')}</h3>
             <p className="text-xs text-gray-500">
               <span className="font-bold text-gray-800">{lastPowerReceipt.memberName}</span> ({lastPowerReceipt.meterNo}) amelipa{' '}
               <span className="font-bold text-emerald-700">{formatTsh(lastPowerReceipt.amount)}</span>.
@@ -811,17 +812,17 @@ export const PowerBillingScreen: React.FC = () => {
 
             <div className="bg-gray-50 p-3 rounded-2xl border border-gray-200 text-xs space-y-1 text-left">
               <div className="flex justify-between">
-                <span className="text-gray-500">Njia:</span>
+                <span className="text-gray-500">{tx('Njia:')}</span>
                 <span className="font-bold uppercase">{lastPowerReceipt.method}</span>
               </div>
               {lastPowerReceipt.ref && (
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Ref Code:</span>
+                  <span className="text-gray-500">{tx('Ref Code:')}</span>
                   <span className="font-mono font-bold">{lastPowerReceipt.ref}</span>
                 </div>
               )}
               <div className="flex justify-between border-t border-gray-200 pt-1 font-bold">
-                <span className="text-gray-700">Baki ya Mwezi Huu:</span>
+                <span className="text-gray-700">{tx('Baki ya Mwezi Huu:')}</span>
                 <span className="text-emerald-700 font-mono">{formatTsh(lastPowerReceipt.remaining)}</span>
               </div>
             </div>
@@ -832,7 +833,7 @@ export const PowerBillingScreen: React.FC = () => {
                 onClick={() => setLastPowerReceipt(null)}
                 className="flex-1 py-2.5 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
               >
-                Funga
+                {tx('Funga')}
               </button>
               <a
                 href={`https://wa.me/?text=${getWhatsAppPowerPaymentReceipt(lastPowerReceipt)}`}
@@ -841,7 +842,7 @@ export const PowerBillingScreen: React.FC = () => {
                 className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
-                <span>Tuma WhatsApp</span>
+                <span>{tx('Tuma WhatsApp')}</span>
               </a>
             </div>
           </div>
@@ -858,7 +859,7 @@ export const PowerBillingScreen: React.FC = () => {
           <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
             <div>
               <h3 className="font-extrabold text-base text-gray-900">
-                Rekebisha Kiwango cha Bei ya Umeme (Tariff Rate)
+                {tx('Rekebisha Kiwango cha Bei ya Umeme (Tariff Rate)')}
               </h3>
               <p className="text-xs text-gray-500">
                 Mwezi wa <span className="font-bold text-gray-800">{activePeriod.month_label}</span>
@@ -875,7 +876,7 @@ export const PowerBillingScreen: React.FC = () => {
 
           <form onSubmit={handleSaveRate} className="space-y-3.5">
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1.5">Mfumo wa Ukokotoaji:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1.5">{tx('Mfumo wa Ukokotoaji:')}</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -886,7 +887,7 @@ export const PowerBillingScreen: React.FC = () => {
                       : 'bg-gray-50 text-gray-700 border-gray-200'
                   }`}
                 >
-                  Kiwango Kisichobadilika (Fixed Rate)
+                  {tx('Kiwango Kisichobadilika (Fixed Rate)')}
                 </button>
                 <button
                   type="button"
@@ -905,7 +906,7 @@ export const PowerBillingScreen: React.FC = () => {
             {rateMode === 'fixed' ? (
               <div>
                 <label className="text-xs font-bold text-gray-700 block mb-1">
-                  Bei kwa kila uniti ya umeme (TSh):
+                  {tx('Bei kwa kila uniti ya umeme (TSh):')}
                 </label>
                 <input
                   type="number"
@@ -917,14 +918,14 @@ export const PowerBillingScreen: React.FC = () => {
                   className="w-full px-3 py-2.5 rounded-xl border border-emerald-200 text-sm font-mono font-bold focus:border-emerald-500 focus:outline-hidden"
                 />
                 <span className="text-[10px] text-gray-500 block mt-1">
-                  Bei ya kawaida ni 400.13 TSh kwa uniti. Unaweza kuibadilisha wakati wowote.
+                  {tx('Bei ya kawaida ni 400.13 TSh kwa uniti. Unaweza kuibadilisha wakati wowote.')}
                 </span>
               </div>
             ) : (
               <div className="space-y-2.5">
                 <div>
                   <label className="text-xs font-bold text-gray-700 block mb-1">
-                    Jumla ya Pesa Zilizotumika Kununua Tokeni za LUKU (TSh):
+                    {tx('Jumla ya Pesa Zilizotumika Kununua Tokeni za LUKU (TSh):')}
                   </label>
                   <input
                     type="number"
@@ -964,13 +965,13 @@ export const PowerBillingScreen: React.FC = () => {
                 onClick={() => setShowRateModal(false)}
                 className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
               >
-                Hifadhi Kiwango
+                {tx('Hifadhi Kiwango')}
               </button>
             </div>
           </form>
@@ -985,7 +986,7 @@ export const PowerBillingScreen: React.FC = () => {
       >
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
-            <h3 className="font-extrabold text-base text-gray-900">Ongeza Duka / Mpangaji</h3>
+            <h3 className="font-extrabold text-base text-gray-900">{tx('Ongeza Duka / Mpangaji')}</h3>
             <button
               type="button"
               onClick={() => setShowMemberModal(false)}
@@ -997,19 +998,19 @@ export const PowerBillingScreen: React.FC = () => {
 
           <form onSubmit={handleAddMember} className="space-y-3.5">
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Jina la duka / mpangaji:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Jina la duka / mpangaji:')}</label>
               <input
                 type="text"
                 required
                 value={newMemberName}
                 onChange={e => setNewMemberName(e.target.value)}
-                placeholder="Mf. Duka la Asha"
+                placeholder={tx('Mf. Duka la Asha')}
                 className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Namba ya Simu (Kwa ajili ya SMS/WhatsApp):</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Namba ya Simu (Kwa ajili ya SMS/WhatsApp):')}</label>
               <input
                 type="text"
                 value={newMemberPhone}
@@ -1020,7 +1021,7 @@ export const PowerBillingScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Namba ya Sub-Meter:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Namba ya Sub-Meter:')}</label>
               <input
                 type="text"
                 value={newMemberMeterNo}
@@ -1031,18 +1032,18 @@ export const PowerBillingScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Chumba / Fremu:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Chumba / Fremu:')}</label>
               <input
                 type="text"
                 value={newMemberRoom}
                 onChange={e => setNewMemberRoom(e.target.value)}
-                placeholder="Mf. Duka la mbele"
+                placeholder={tx('Mf. Duka la mbele')}
                 className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Kipimo cha Kuanzia (kWh):</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kipimo cha Kuanzia (kWh):')}</label>
               <input
                 type="number"
                 step="0.1"
@@ -1059,13 +1060,13 @@ export const PowerBillingScreen: React.FC = () => {
                 onClick={() => setShowMemberModal(false)}
                 className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
               >
-                Hifadhi Duka
+                {tx('Hifadhi Duka')}
               </button>
             </div>
           </form>

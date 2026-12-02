@@ -26,7 +26,8 @@ export const ExpensesPersonalScreen: React.FC = () => {
     products,
     addExpense,
     addOwnerDrawing,
-    currentRole
+    currentRole,
+    tx,
   } = useShop();
 
   const [activeTab, setActiveTab] = useState<'expenses' | 'personal'>('expenses');
@@ -59,7 +60,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
     e.preventDefault();
     const amt = parseFloat(amountInput);
     if (isNaN(amt) || amt <= 0 || !spentOn.trim()) {
-      alert('Weka maelezo na kiasi sahihi.');
+      alert(tx('Weka maelezo na kiasi sahihi.'));
       return;
     }
 
@@ -75,7 +76,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
     if (personalType === 'product') {
       const qtyNum = parseFloat(personalQty);
       if (isNaN(qtyNum) || qtyNum <= 0 || !personalProductId) {
-        alert('Chagua bidhaa na uweke kiasi sahihi.');
+        alert(tx('Chagua bidhaa na uweke kiasi sahihi.'));
         return;
       }
       addOwnerDrawing({
@@ -87,7 +88,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
     } else {
       const cashAmt = parseFloat(personalCashAmount);
       if (isNaN(cashAmt) || cashAmt <= 0) {
-        alert('Weka kiasi sahihi cha pesa taslimu.');
+        alert(tx('Weka kiasi sahihi cha pesa taslimu.'));
         return;
       }
       addOwnerDrawing({
@@ -104,14 +105,14 @@ export const ExpensesPersonalScreen: React.FC = () => {
   };
 
   const categoryLabels: Record<ExpenseCategory, string> = {
-    packaging: 'Mifuko / Vifungashio',
-    transport: 'Nauli / Usafiri',
-    rent: 'Kodi ya Fremu',
-    wages: 'Posho / Mshahara',
-    electricity_shop: 'Umeme wa Duka',
-    maintenance: 'Matengenezo / Ukarabati',
-    taxes_licenses: 'Ushuru / Leseni',
-    other: 'Matumizi Mengineyo',
+    packaging: tx('Mifuko / Vifungashio'),
+    transport: tx('Nauli / Usafiri'),
+    rent: tx('Kodi ya Fremu'),
+    wages: tx('Posho / Mshahara'),
+    electricity_shop: tx('Umeme wa Duka'),
+    maintenance: tx('Matengenezo / Ukarabati'),
+    taxes_licenses: tx('Ushuru / Leseni'),
+    other: tx('Matumizi Mengineyo'),
   };
 
   return (
@@ -122,10 +123,10 @@ export const ExpensesPersonalScreen: React.FC = () => {
         <div>
           <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">
             <Wallet className="w-5 h-5 text-emerald-600" />
-            <span>Matumizi ya Duka & Vitu vya Nyumbani</span>
+            <span>{tx('Matumizi ya Duka & Vitu vya Nyumbani')}</span>
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Tofautisha matumizi ya duka yanayopunguza faida, na vitu vinavyochukuliwa nyumbani (Owner Drawings) kwa bei ya kununua.
+            {tx('Tofautisha matumizi ya duka yanayopunguza faida, na vitu vinavyochukuliwa nyumbani (Owner Drawings) kwa bei ya kununua.')}
           </p>
         </div>
 
@@ -140,7 +141,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
             }`}
           >
             <Wallet className="w-4 h-4" />
-            <span>Matumizi ya Duka (Expenses)</span>
+            <span>{tx('Matumizi ya Duka (Expenses)')}</span>
           </button>
 
           <button
@@ -152,7 +153,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
             }`}
           >
             <Home className="w-4 h-4" />
-            <span>Vitu vya Nyumbani (Personal Use)</span>
+            <span>{tx('Vitu vya Nyumbani (Personal Use)')}</span>
           </button>
         </div>
       </div>
@@ -162,34 +163,34 @@ export const ExpensesPersonalScreen: React.FC = () => {
         <div className="bg-white p-5 rounded-3xl border border-emerald-100 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider block">
-              Jumla ya Matumizi ya Uendeshaji (Expenses)
+              {tx('Jumla ya Matumizi ya Uendeshaji (Expenses)')}
             </span>
             <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">
-              Inapunguza Faida
+              {tx('Inapunguza Faida')}
             </span>
           </div>
           <div className="text-3xl font-black text-red-600 mt-2 font-mono">
             {formatTsh(totalExpenses)}
           </div>
           <span className="text-[11px] text-gray-500 mt-1 block">
-            Kodi, nauli ya kufuata bidhaa, mifuko, posho, n.k.
+            {tx('Kodi, nauli ya kufuata bidhaa, mifuko, posho, n.k.')}
           </span>
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-emerald-100 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider block">
-              Vitu/Pesa Zilizochukuliwa Nyumbani (Owner Drawings)
+              {tx('Vitu/Pesa Zilizochukuliwa Nyumbani (Owner Drawings)')}
             </span>
             <span className="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">
-              Thamani ya Cost
+              {tx('Thamani ya Cost')}
             </span>
           </div>
           <div className="text-3xl font-black text-emerald-900 mt-2 font-mono">
             {formatTsh(totalOwnerDrawings)}
           </div>
           <span className="text-[11px] text-gray-500 mt-1 block">
-            Havihesabiwi kama hasara bali mtaji uliopunguzwa na mwenye duka
+            {tx('Havihesabiwi kama hasara bali mtaji uliopunguzwa na mwenye duka')}
           </span>
         </div>
       </div>
@@ -198,8 +199,8 @@ export const ExpensesPersonalScreen: React.FC = () => {
       <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-2xl flex items-start gap-2.5 text-xs text-emerald-900">
         <Info className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
         <div>
-          <span className="font-bold">Kanuni ya Uhasibu wa Duka la Rejareja: </span>
-          Ukichukua sukari au sabuni kwa matumizi ya nyumbani, isirekodiwe kama "Matumizi ya duka" kwa sababu itaonyesha duka lina hasara. Inarekodiwa kama <i>Owner Drawing</i> kwa bei halisi iliyonunuliwa (at cost).
+          <span className="font-bold">{tx('Kanuni ya Uhasibu wa Duka la Rejareja:')} </span>
+          {tx('Ukichukua sukari au sabuni kwa matumizi ya nyumbani, isirekodiwe kama "Matumizi ya duka" kwa sababu itaonyesha duka lina hasara. Inarekodiwa kama')} <i>Owner Drawing</i> {tx('kwa bei halisi iliyonunuliwa (at cost).')}
         </div>
       </div>
 
@@ -207,19 +208,19 @@ export const ExpensesPersonalScreen: React.FC = () => {
       {activeTab === 'expenses' && (
         <div className="bg-white rounded-3xl border border-emerald-100 shadow-xs p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-            <span className="font-extrabold text-sm text-gray-800">Orodha ya Matumizi Yote</span>
+            <span className="font-extrabold text-sm text-gray-800">{tx('Orodha ya Matumizi Yote')}</span>
             <button
               onClick={() => setShowExpenseModal(true)}
               className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              <span>Rekodi Matumizi Mapya</span>
+              <span>{tx('Rekodi Matumizi Mapya')}</span>
             </button>
           </div>
 
           <div className="space-y-2.5">
             {expenses.length === 0 ? (
-              <p className="text-xs text-gray-400 py-8 text-center">Hakuna matumizi yaliyorekodiwa.</p>
+              <p className="text-xs text-gray-400 py-8 text-center">{tx('Hakuna matumizi yaliyorekodiwa.')}</p>
             ) : (
               expenses.map(exp => (
                 <div
@@ -257,7 +258,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
       {activeTab === 'personal' && (
         <div className="bg-white rounded-3xl border border-emerald-100 shadow-xs p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-            <span className="font-extrabold text-sm text-gray-800">Orodha ya Vitu Vilivyochukuliwa Nyumbani</span>
+            <span className="font-extrabold text-sm text-gray-800">{tx('Orodha ya Vitu Vilivyochukuliwa Nyumbani')}</span>
             <button
               onClick={() => {
                 if (products.length > 0) setPersonalProductId(products[0].id);
@@ -266,13 +267,13 @@ export const ExpensesPersonalScreen: React.FC = () => {
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              <span>Rekodi Vitu vya Nyumbani</span>
+              <span>{tx('Rekodi Vitu vya Nyumbani')}</span>
             </button>
           </div>
 
           <div className="space-y-2.5">
             {ownerDrawings.length === 0 ? (
-              <p className="text-xs text-gray-400 py-8 text-center">Hakuna vitu vilivyochukuliwa nyumbani bado.</p>
+              <p className="text-xs text-gray-400 py-8 text-center">{tx('Hakuna vitu vilivyochukuliwa nyumbani bado.')}</p>
             ) : (
               ownerDrawings.map(draw => (
                 <div
@@ -295,7 +296,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[10px] text-gray-400 block">Thamani ya Kununua:</span>
+                    <span className="text-[10px] text-gray-400 block">{tx('Thamani ya Kununua:')}</span>
                     <span className="font-mono font-extrabold text-sm text-emerald-700">
                       {formatTsh(draw.cost_value)}
                     </span>
@@ -316,37 +317,37 @@ export const ExpensesPersonalScreen: React.FC = () => {
       >
         <form onSubmit={handleExpenseSubmit} className="space-y-3">
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Matumizi ni ya nini?:</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Matumizi ni ya nini?:')}</label>
             <input
               type="text"
               required
               value={spentOn}
               onChange={e => setSpentOn(e.target.value)}
-              placeholder="Mf. Mifuko ya nailoni, Nauli, Umeme"
+              placeholder={tx('Mf. Mifuko ya nailoni, Nauli, Umeme')}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Kundi la Matumizi:</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kundi la Matumizi:')}</label>
             <select
               value={category}
               onChange={e => setCategory(e.target.value as ExpenseCategory)}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
             >
-              <option value="packaging">Mifuko / Vifungashio</option>
-              <option value="transport">Nauli / Usafiri</option>
-              <option value="rent">Kodi ya Fremu</option>
-              <option value="wages">Posho / Mshahara</option>
-              <option value="electricity_shop">Umeme wa Duka</option>
-              <option value="maintenance">Matengenezo</option>
-              <option value="taxes_licenses">Ushuru / Leseni</option>
-              <option value="other">Matumizi Mengineyo</option>
+              <option value="packaging">{tx('Mifuko / Vifungashio')}</option>
+              <option value="transport">{tx('Nauli / Usafiri')}</option>
+              <option value="rent">{tx('Kodi ya Fremu')}</option>
+              <option value="wages">{tx('Posho / Mshahara')}</option>
+              <option value="electricity_shop">{tx('Umeme wa Duka')}</option>
+              <option value="maintenance">{tx('Matengenezo')}</option>
+              <option value="taxes_licenses">{tx('Ushuru / Leseni')}</option>
+              <option value="other">{tx('Matumizi Mengineyo')}</option>
             </select>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Kiasi cha Pesa (TSh):</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kiasi cha Pesa (TSh):')}</label>
             <input
               type="number"
               required
@@ -358,12 +359,12 @@ export const ExpensesPersonalScreen: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo ya Ziada (Hiari):</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo ya Ziada (Hiari):')}</label>
             <input
               type="text"
               value={expenseNote}
               onChange={e => setExpenseNote(e.target.value)}
-              placeholder="Mf. Bando 2 za mifuko Kariakoo"
+              placeholder={tx('Mf. Bando 2 za mifuko Kariakoo')}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
             />
           </div>
@@ -374,13 +375,13 @@ export const ExpensesPersonalScreen: React.FC = () => {
               onClick={() => setShowExpenseModal(false)}
               className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
             >
-              Ghairi
+              {tx('Ghairi')}
             </button>
             <button
               type="submit"
               className="px-4 py-2 text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl shadow-xs"
             >
-              Hifadhi Matumizi
+              {tx('Hifadhi Matumizi')}
             </button>
           </div>
         </form>
@@ -394,12 +395,12 @@ export const ExpensesPersonalScreen: React.FC = () => {
         maxWidth="max-w-sm"
       >
         <p className="text-[11px] text-gray-500 mb-3">
-          Inapunguza stoo kwa bei ya gharama bila kuharibu faida halisi ya duka.
+          {tx('Inapunguza stoo kwa bei ya gharama bila kuharibu faida halisi ya duka.')}
         </p>
 
         <form onSubmit={handlePersonalSubmit} className="space-y-3">
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Aina ya Kuchukua:</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Aina ya Kuchukua:')}</label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -408,7 +409,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
                   personalType === 'product' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-gray-50 border-gray-200 text-gray-700'
                 }`}
               >
-                Bidhaa Dukani
+                {tx('Bidhaa Dukani')}
               </button>
               <button
                 type="button"
@@ -417,7 +418,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
                   personalType === 'cash' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-gray-50 border-gray-200 text-gray-700'
                 }`}
               >
-                Pesa Taslimu
+                {tx('Pesa Taslimu')}
               </button>
             </div>
           </div>
@@ -425,7 +426,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
           {personalType === 'product' ? (
             <>
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Chagua Bidhaa:</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Chagua Bidhaa:')}</label>
                 <select
                   value={personalProductId}
                   onChange={e => setPersonalProductId(e.target.value)}
@@ -440,7 +441,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Kiasi Kilichochukuliwa:</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kiasi Kilichochukuliwa:')}</label>
                 <input
                   type="number"
                   step="0.001"
@@ -453,7 +454,7 @@ export const ExpensesPersonalScreen: React.FC = () => {
             </>
           ) : (
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Kiasi cha Pesa (TSh):</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kiasi cha Pesa (TSh):')}</label>
               <input
                 type="number"
                 required
@@ -466,12 +467,12 @@ export const ExpensesPersonalScreen: React.FC = () => {
           )}
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo:</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo:')}</label>
             <input
               type="text"
               value={personalNote}
               onChange={e => setPersonalNote(e.target.value)}
-              placeholder="Mf. Sukari 2kg kwa ajili ya chai nyumbani"
+              placeholder={tx('Mf. Sukari 2kg kwa ajili ya chai nyumbani')}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
             />
           </div>
@@ -482,13 +483,13 @@ export const ExpensesPersonalScreen: React.FC = () => {
               onClick={() => setShowPersonalModal(false)}
               className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
             >
-              Ghairi
+              {tx('Ghairi')}
             </button>
             <button
               type="submit"
               className="px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs"
             >
-              Hifadhi
+              {tx('Hifadhi')}
             </button>
           </div>
         </form>

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useShop } from '../context/ShopContext';
 
 interface ModalProps {
   isOpen: boolean;
@@ -18,6 +19,7 @@ export const Modal: React.FC<ModalProps> = ({
   maxWidth = 'max-w-lg',
   className = '',
 }) => {
+  const { tt } = useShop();
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
@@ -62,7 +64,7 @@ export const Modal: React.FC<ModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={tt('Funga', 'Close')}
               className="shrink-0 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center text-lg leading-none"
             >
               ×

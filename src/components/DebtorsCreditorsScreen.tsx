@@ -32,7 +32,8 @@ export const DebtorsCreditorsScreen: React.FC = () => {
     recordSupplierPayment,
     addCustomer,
     addSupplier,
-    settings
+    settings,
+    tx,
   } = useShop();
 
   const [activeTab, setActiveTab] = useState<'debtors' | 'creditors'>('debtors');
@@ -109,7 +110,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
     if (!selectedCustomer) return;
     const amt = parseFloat(custPaymentAmount);
     if (isNaN(amt) || amt <= 0) {
-      alert('Weka kiasi sahihi cha malipo.');
+      alert(tx('Weka kiasi sahihi cha malipo.'));
       return;
     }
 
@@ -143,7 +144,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
     if (!selectedSupplier) return;
     const amt = parseFloat(suppPaymentAmount);
     if (isNaN(amt) || amt <= 0) {
-      alert('Weka kiasi sahihi cha malipo.');
+      alert(tx('Weka kiasi sahihi cha malipo.'));
       return;
     }
 
@@ -215,10 +216,10 @@ export const DebtorsCreditorsScreen: React.FC = () => {
         <div>
           <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">
             <Users className="w-5 h-5 text-emerald-600" />
-            <span>Daftari la Madeni (Debtors & Creditors)</span>
+            <span>{tx('Daftari la Madeni (Debtors & Creditors)')}</span>
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Fuatilia nani anadaiwa, nini alichukua, tarehe na muda kamili, pamoja na wadaiji wa bidhaa.
+            {tx('Fuatilia nani anadaiwa, nini alichukua, tarehe na muda kamili, pamoja na wadaiji wa bidhaa.')}
           </p>
         </div>
 
@@ -233,7 +234,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             }`}
           >
             <Users className="w-4 h-4" />
-            <span>Wateja (Wadaiwa)</span>
+            <span>{tx('Wateja (Wadaiwa)')}</span>
           </button>
 
           <button
@@ -245,7 +246,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             }`}
           >
             <Truck className="w-4 h-4" />
-            <span>Wauzaji (Wadaiji)</span>
+            <span>{tx('Wauzaji (Wadaiji)')}</span>
           </button>
         </div>
       </div>
@@ -254,25 +255,25 @@ export const DebtorsCreditorsScreen: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="bg-gradient-to-br from-amber-500 to-amber-600 text-white p-5 rounded-3xl shadow-sm">
           <span className="text-xs font-semibold text-amber-100 uppercase tracking-wider block">
-            Jumla Wanayotudaiwa Wateja (Debtors Balance)
+            {tx('Jumla Wanayotudaiwa Wateja (Debtors Balance)')}
           </span>
           <div className="text-3xl font-black mt-1 font-mono">
             {formatTsh(totalCustomerDebt)}
           </div>
           <span className="text-[11px] text-amber-100 mt-1 block">
-            Pesa ya duka iliyopo mikononi mwa wateja
+            {tx('Pesa ya duka iliyopo mikononi mwa wateja')}
           </span>
         </div>
 
         <div className="bg-gradient-to-br from-red-500 to-red-600 text-white p-5 rounded-3xl shadow-sm">
           <span className="text-xs font-semibold text-red-100 uppercase tracking-wider block">
-            Jumla Tunayodaiwa na Wasambazaji (Creditors Balance)
+            {tx('Jumla Tunayodaiwa na Wasambazaji (Creditors Balance)')}
           </span>
           <div className="text-3xl font-black mt-1 font-mono">
             {formatTsh(totalSupplierDebt)}
           </div>
           <span className="text-[11px] text-red-100 mt-1 block">
-            Baki ya mizigo iliyonunuliwa kwa mkopo
+            {tx('Baki ya mizigo iliyonunuliwa kwa mkopo')}
           </span>
         </div>
       </div>
@@ -284,13 +285,13 @@ export const DebtorsCreditorsScreen: React.FC = () => {
           {/* Customer list (5 cols) */}
           <div className="lg:col-span-5 bg-white p-4 sm:p-5 rounded-3xl border border-emerald-100 shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-              <span className="text-xs font-bold text-gray-700">Orodha ya Wateja</span>
+              <span className="text-xs font-bold text-gray-700">{tx('Orodha ya Wateja')}</span>
               <button
                 onClick={() => setShowAddCustModal(true)}
                 className="text-xs font-bold text-emerald-600 hover:underline flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Ongeza Mteja</span>
+                <span>{tx('Ongeza Mteja')}</span>
               </button>
             </div>
 
@@ -349,7 +350,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                       <h3 className="font-extrabold text-base text-gray-900">{selectedCustomer.name}</h3>
                       {selectedCustomer.is_regular && (
                         <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-                          Mteja wa Kawaida
+                          {tx('Mteja wa Kawaida')}
                         </span>
                       )}
                     </div>
@@ -380,7 +381,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2 bg-green-500 hover:bg-green-600 text-white rounded-xl text-xs font-bold shadow-xs flex items-center transition-colors"
-                        title="Tuma Taarifa kwa WhatsApp"
+                        title={tx('Tuma Taarifa kwa WhatsApp')}
                       >
                         <Share2 className="w-4 h-4" />
                       </a>
@@ -391,13 +392,13 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 {/* Balance & limit overview */}
                 <div className="grid grid-cols-2 gap-3 p-3 bg-emerald-50/40 rounded-2xl border border-emerald-100">
                   <div>
-                    <span className="text-[10px] text-gray-500 block uppercase font-bold">Deni Lililopo Sasa:</span>
+                    <span className="text-[10px] text-gray-500 block uppercase font-bold">{tx('Deni Lililopo Sasa:')}</span>
                     <span className="text-lg font-black font-mono text-emerald-700">
                       {formatTsh(selectedCustomer.current_balance)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-gray-500 block uppercase font-bold">Kikomo cha Kukopa:</span>
+                    <span className="text-[10px] text-gray-500 block uppercase font-bold">{tx('Kikomo cha Kukopa:')}</span>
                     <span className="text-lg font-black font-mono text-gray-700">
                       {formatTsh(selectedCustomer.credit_limit)}
                     </span>
@@ -408,12 +409,12 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 <div>
                   <h4 className="font-bold text-xs text-gray-800 mb-2 flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Historia ya Vitu Alivyochukua na Malipo:</span>
+                    <span>{tx('Historia ya Vitu Alivyochukua na Malipo:')}</span>
                   </h4>
 
                   <div className="space-y-2 overflow-y-auto max-h-[350px]">
                     {customerLedger.length === 0 ? (
-                      <p className="text-xs text-gray-400 py-6 text-center">Hakuna kumbukumbu ya madeni kwa mteja huyu.</p>
+                      <p className="text-xs text-gray-400 py-6 text-center">{tx('Hakuna kumbukumbu ya madeni kwa mteja huyu.')}</p>
                     ) : (
                       customerLedger.map(entry => {
                         const isDebit = entry.direction === 'debit';
@@ -435,7 +436,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
                             {entry.items_summary && (
                               <div className="text-[11px] text-gray-700 bg-white/80 p-1.5 rounded-lg border border-gray-100 mb-1">
-                                <span className="font-semibold text-gray-900">Vitu: </span>
+                                <span className="font-semibold text-gray-900">{tx('Vitu:')} </span>
                                 {entry.items_summary}
                               </div>
                             )}
@@ -460,7 +461,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center py-16 text-gray-400">
                 <Users className="w-12 h-12 stroke-1 text-gray-300 mb-2" />
-                <p className="text-xs font-medium">Chagua mteja upande wa kushoto kuona historia ya madeni na risiti.</p>
+                <p className="text-xs font-medium">{tx('Chagua mteja upande wa kushoto kuona historia ya madeni na risiti.')}</p>
               </div>
             )}
           </div>
@@ -473,13 +474,13 @@ export const DebtorsCreditorsScreen: React.FC = () => {
           {/* Supplier List (5 cols) */}
           <div className="lg:col-span-5 bg-white p-4 sm:p-5 rounded-3xl border border-emerald-100 shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-              <span className="text-xs font-bold text-gray-700">Orodha ya Wasambazaji (Wadaiji)</span>
+              <span className="text-xs font-bold text-gray-700">{tx('Orodha ya Wasambazaji (Wadaiji)')}</span>
               <button
                 onClick={() => setShowAddSuppModal(true)}
                 className="text-xs font-bold text-emerald-600 hover:underline flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Ongeza Msambazaji</span>
+                <span>{tx('Ongeza Msambazaji')}</span>
               </button>
             </div>
 
@@ -509,7 +510,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                       <div className={`font-mono text-xs font-extrabold ${weOwe ? 'text-red-700' : 'text-gray-400'}`}>
                         {formatTsh(supp.current_balance)}
                       </div>
-                      <span className="text-[10px] text-gray-400">Tunachodaiwa</span>
+                      <span className="text-[10px] text-gray-400">{tx('Tunachodaiwa')}</span>
                     </div>
                   </button>
                 );
@@ -539,12 +540,12 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                     className="px-3.5 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 transition-colors"
                   >
                     <CheckCircle className="w-4 h-4" />
-                    <span>Lipa Msambazaji</span>
+                    <span>{tx('Lipa Msambazaji')}</span>
                   </button>
                 </div>
 
                 <div className="p-3 bg-red-50/50 rounded-2xl border border-red-200">
-                  <span className="text-[10px] text-red-700 block uppercase font-bold">Jumla Tunayodaiwa na Msambazaji Huyu:</span>
+                  <span className="text-[10px] text-red-700 block uppercase font-bold">{tx('Jumla Tunayodaiwa na Msambazaji Huyu:')}</span>
                   <span className="text-xl font-black font-mono text-red-800">
                     {formatTsh(selectedSupplier.current_balance)}
                   </span>
@@ -553,12 +554,12 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 <div>
                   <h4 className="font-bold text-xs text-gray-800 mb-2 flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Historia ya Malipo na Mizigo ya Mkopo:</span>
+                    <span>{tx('Historia ya Malipo na Mizigo ya Mkopo:')}</span>
                   </h4>
 
                   <div className="space-y-2 overflow-y-auto max-h-[350px]">
                     {supplierLedger.length === 0 ? (
-                      <p className="text-xs text-gray-400 py-6 text-center">Hakuna kumbukumbu ya madeni kwa msambazaji huyu.</p>
+                      <p className="text-xs text-gray-400 py-6 text-center">{tx('Hakuna kumbukumbu ya madeni kwa msambazaji huyu.')}</p>
                     ) : (
                       supplierLedger.map(entry => (
                         <div key={entry.id} className="p-3 rounded-2xl border border-gray-200 bg-gray-50/40 text-xs">
@@ -581,7 +582,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center py-16 text-gray-400">
                 <Truck className="w-12 h-12 stroke-1 text-gray-300 mb-2" />
-                <p className="text-xs font-medium">Chagua msambazaji kuona orodha ya malipo unayodaiwa.</p>
+                <p className="text-xs font-medium">{tx('Chagua msambazaji kuona orodha ya malipo unayodaiwa.')}</p>
               </div>
             )}
           </div>
@@ -599,7 +600,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
               <div>
                 <h3 className="font-extrabold text-base text-gray-900">
-                  Rekodi Malipo ya Mteja
+                  {tx('Rekodi Malipo ya Mteja')}
                 </h3>
                 <p className="text-xs text-gray-500">
                   Mteja: <span className="font-bold text-gray-800">{selectedCustomer.name}</span>
@@ -617,7 +618,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             {/* Current Debt Banner */}
             <div className="bg-amber-50/80 p-3 rounded-2xl border border-amber-200 mb-4 flex items-center justify-between">
               <div>
-                <span className="text-[11px] text-amber-800 block font-semibold">Deni Lililopo Sasa:</span>
+                <span className="text-[11px] text-amber-800 block font-semibold">{tx('Deni Lililopo Sasa:')}</span>
                 <span className="text-lg font-mono font-black text-amber-950">
                   {formatTsh(selectedCustomer.current_balance)}
                 </span>
@@ -630,14 +631,14 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             <form onSubmit={handleCustomerPaymentSubmit} className="space-y-3.5">
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-gray-700 mb-1">
-                  <label>Kiasi Anacholipa (TSh):</label>
+                  <label>{tx('Kiasi Anacholipa (TSh):')}</label>
                   {custPaymentAmount && (
                     <button
                       type="button"
                       onClick={() => setCustPaymentAmount('')}
                       className="text-[10px] text-red-600 hover:underline"
                     >
-                      Futa
+                      {tx('Futa')}
                     </button>
                   )}
                 </div>
@@ -686,7 +687,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
               {/* Payment Method selector */}
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1.5">Njia ya Malipo:</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1.5">{tx('Njia ya Malipo:')}</label>
                 <div className="grid grid-cols-4 gap-1.5 text-xs">
                   {(['cash', 'mpesa', 'tigopesa', 'airtel'] as PaymentMethod[]).map(pm => (
                     <button
@@ -716,24 +717,24 @@ export const DebtorsCreditorsScreen: React.FC = () => {
               {/* Reference Code if Mobile Money */}
               {custPaymentMethod !== 'cash' && (
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700 block">Namba ya Kumbukumbu / Reference (Hiari):</label>
+                  <label className="text-xs font-bold text-gray-700 block">{tx('Namba ya Kumbukumbu / Reference (Hiari):')}</label>
                   <input
                     type="text"
                     value={custPaymentReference}
                     onChange={e => setCustPaymentReference(e.target.value)}
-                    placeholder="Mf. QK8819 au M-Pesa Code"
+                    placeholder={tx('Mf. QK8819 au M-Pesa Code')}
                     className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
                   />
                 </div>
               )}
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo ya Ziada (Hiari):</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo ya Ziada (Hiari):')}</label>
                 <input
                   type="text"
                   value={custPaymentNote}
                   onChange={e => setCustPaymentNote(e.target.value)}
-                  placeholder="Mf. Malipo ya nusu deni la unga"
+                  placeholder={tx('Mf. Malipo ya nusu deni la unga')}
                   className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
                 />
               </div>
@@ -744,13 +745,13 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                   onClick={() => setShowCustPaymentModal(false)}
                   className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
                 >
-                  Ghairi
+                  {tx('Ghairi')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
-                  Thibitisha Malipo
+                  {tx('Thibitisha Malipo')}
                 </button>
               </div>
             </form>
@@ -769,7 +770,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
               <Check className="w-6 h-6 stroke-[3]" />
             </div>
-            <h3 className="font-extrabold text-base text-gray-900">Malipo Yamerekodiwa!</h3>
+            <h3 className="font-extrabold text-base text-gray-900">{tx('Malipo Yamerekodiwa!')}</h3>
             <p className="text-xs text-gray-500">
               <span className="font-bold text-gray-800">{lastPaymentReceipt.customerName}</span> amelipa{' '}
               <span className="font-bold text-emerald-700">{formatTsh(lastPaymentReceipt.amount)}</span>.
@@ -777,17 +778,17 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
             <div className="bg-gray-50 p-3 rounded-2xl border border-gray-200 text-xs space-y-1 text-left">
               <div className="flex justify-between">
-                <span className="text-gray-500">Njia:</span>
+                <span className="text-gray-500">{tx('Njia:')}</span>
                 <span className="font-bold uppercase">{lastPaymentReceipt.method}</span>
               </div>
               {lastPaymentReceipt.ref && (
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Ref Code:</span>
+                  <span className="text-gray-500">{tx('Ref Code:')}</span>
                   <span className="font-mono font-bold">{lastPaymentReceipt.ref}</span>
                 </div>
               )}
               <div className="flex justify-between border-t border-gray-200 pt-1 font-bold">
-                <span className="text-gray-700">Baki ya Deni:</span>
+                <span className="text-gray-700">{tx('Baki ya Deni:')}</span>
                 <span className="text-amber-700 font-mono">{formatTsh(lastPaymentReceipt.remaining)}</span>
               </div>
             </div>
@@ -798,7 +799,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 onClick={() => setLastPaymentReceipt(null)}
                 className="flex-1 py-2.5 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
               >
-                Funga
+                {tx('Funga')}
               </button>
               <a
                 href={`https://wa.me/?text=${getWhatsAppDebtPaymentReceipt(lastPaymentReceipt)}`}
@@ -807,7 +808,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
-                <span>Tuma WhatsApp</span>
+                <span>{tx('Tuma WhatsApp')}</span>
               </a>
             </div>
           </div>
@@ -825,7 +826,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
               <div>
                 <h3 className="font-extrabold text-base text-gray-900">
-                  Rekodi Malipo kwa Msambazaji
+                  {tx('Rekodi Malipo kwa Msambazaji')}
                 </h3>
                 <p className="text-xs text-gray-500">
                   Msambazaji: <span className="font-bold text-gray-800">{selectedSupplier.name}</span>
@@ -842,7 +843,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
             <div className="bg-red-50/80 p-3 rounded-2xl border border-red-200 mb-4 flex items-center justify-between">
               <div>
-                <span className="text-[11px] text-red-800 block font-semibold">Tunachodaiwa Sasa:</span>
+                <span className="text-[11px] text-red-800 block font-semibold">{tx('Tunachodaiwa Sasa:')}</span>
                 <span className="text-lg font-mono font-black text-red-950">
                   {formatTsh(selectedSupplier.current_balance)}
                 </span>
@@ -854,7 +855,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
             <form onSubmit={handleSupplierPaymentSubmit} className="space-y-3.5">
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Kiasi cha Kulipa (TSh):</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kiasi cha Kulipa (TSh):')}</label>
                 <input
                   type="number"
                   required
@@ -877,7 +878,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1.5">Njia ya Malipo:</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1.5">{tx('Njia ya Malipo:')}</label>
                 <div className="grid grid-cols-4 gap-1.5 text-xs">
                   {(['cash', 'mpesa', 'tigopesa', 'airtel'] as PaymentMethod[]).map(pm => (
                     <button
@@ -900,24 +901,24 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
               {suppPaymentMethod !== 'cash' && (
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700 block">Namba ya Kumbukumbu / Reference (Hiari):</label>
+                  <label className="text-xs font-bold text-gray-700 block">{tx('Namba ya Kumbukumbu / Reference (Hiari):')}</label>
                   <input
                     type="text"
                     value={suppPaymentReference}
                     onChange={e => setSuppPaymentReference(e.target.value)}
-                    placeholder="Mf. QK8819 au Bank Slip Code"
+                    placeholder={tx('Mf. QK8819 au Bank Slip Code')}
                     className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-mono font-medium focus:border-red-500 focus:outline-hidden"
                   />
                 </div>
               )}
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo (Hiari):</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo (Hiari):')}</label>
                 <input
                   type="text"
                   value={suppPaymentNote}
                   onChange={e => setSuppPaymentNote(e.target.value)}
-                  placeholder="Mf. Malipo ya unga wa ngano"
+                  placeholder={tx('Mf. Malipo ya unga wa ngano')}
                   className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-red-500 focus:outline-hidden"
                 />
               </div>
@@ -928,13 +929,13 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                   onClick={() => setShowSuppPaymentModal(false)}
                   className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
                 >
-                  Ghairi
+                  {tx('Ghairi')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2.5 text-xs font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
-                  Lipa Msambazaji
+                  {tx('Lipa Msambazaji')}
                 </button>
               </div>
             </form>
@@ -950,7 +951,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
       >
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
-            <h3 className="font-extrabold text-base text-gray-900">Ongeza Mteja Mpya</h3>
+            <h3 className="font-extrabold text-base text-gray-900">{tx('Ongeza Mteja Mpya')}</h3>
             <button
               type="button"
               onClick={() => setShowAddCustModal(false)}
@@ -962,19 +963,19 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
           <form onSubmit={handleAddCustomerSubmit} className="space-y-3.5">
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Jina Kamili:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Jina Kamili:')}</label>
               <input
                 type="text"
                 required
                 value={newCustName}
                 onChange={e => setNewCustName(e.target.value)}
-                placeholder="Mf. Mama Junior au Mzee Ally"
+                placeholder={tx('Mf. Mama Junior au Mzee Ally')}
                 className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Namba ya Simu:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Namba ya Simu:')}</label>
               <input
                 type="text"
                 value={newCustPhone}
@@ -985,7 +986,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Kikomo cha Kukopa (TSh):</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kikomo cha Kukopa (TSh):')}</label>
               <input
                 type="number"
                 value={newCustLimit}
@@ -1003,7 +1004,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 className="accent-emerald-500 rounded-sm"
               />
               <label htmlFor="reg_cust" className="text-xs text-gray-700 font-semibold cursor-pointer">
-                Mteja wa Kawaida (Ataonekana kwenye POS kwa kugonga mara moja)
+                {tx('Mteja wa Kawaida (Ataonekana kwenye POS kwa kugonga mara moja)')}
               </label>
             </div>
 
@@ -1013,13 +1014,13 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 onClick={() => setShowAddCustModal(false)}
                 className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
               >
-                Hifadhi Mteja
+                {tx('Hifadhi Mteja')}
               </button>
             </div>
           </form>
@@ -1034,7 +1035,7 @@ export const DebtorsCreditorsScreen: React.FC = () => {
       >
         <div className="p-5 sm:p-6">
           <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
-            <h3 className="font-extrabold text-base text-gray-900">Ongeza Msambazaji Mpya</h3>
+            <h3 className="font-extrabold text-base text-gray-900">{tx('Ongeza Msambazaji Mpya')}</h3>
             <button
               type="button"
               onClick={() => setShowAddSuppModal(false)}
@@ -1046,19 +1047,19 @@ export const DebtorsCreditorsScreen: React.FC = () => {
 
           <form onSubmit={handleAddSupplierSubmit} className="space-y-3.5">
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Jina la Duka/Msambazaji:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Jina la Duka/Msambazaji:')}</label>
               <input
                 type="text"
                 required
                 value={newSuppName}
                 onChange={e => setNewSuppName(e.target.value)}
-                placeholder="Mf. Azam Wholesale au Kibo Traders"
+                placeholder={tx('Mf. Azam Wholesale au Kibo Traders')}
                 className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Namba ya Simu:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Namba ya Simu:')}</label>
               <input
                 type="text"
                 value={newSuppPhone}
@@ -1074,13 +1075,13 @@ export const DebtorsCreditorsScreen: React.FC = () => {
                 onClick={() => setShowAddSuppModal(false)}
                 className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl cursor-pointer"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs transition-colors cursor-pointer"
               >
-                Hifadhi Msambazaji
+                {tx('Hifadhi Msambazaji')}
               </button>
             </div>
           </form>

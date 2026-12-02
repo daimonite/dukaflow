@@ -41,6 +41,7 @@ interface CartItem {
 export const PosScreen: React.FC = () => {
   const {
     t,
+    tt,
     products,
     customers,
     createSale,
@@ -209,7 +210,10 @@ export const PosScreen: React.FC = () => {
     if (paymentMethod !== 'credit' || !selectedCustomer) return null;
     const newTotalDebt = selectedCustomer.current_balance + roundedSubtotal;
     if (newTotalDebt > selectedCustomer.credit_limit) {
-      return `Onyo: Mteja atafikisha deni la TSh ${newTotalDebt.toLocaleString()} (Kikomo ni TSh ${selectedCustomer.credit_limit.toLocaleString()})!`;
+      return tt(
+        `Onyo: Mteja atafikisha deni la TSh ${newTotalDebt.toLocaleString()} (Kikomo ni TSh ${selectedCustomer.credit_limit.toLocaleString()})!`,
+        `Warning: this customer debt will reach TSh ${newTotalDebt.toLocaleString()} (limit is TSh ${selectedCustomer.credit_limit.toLocaleString()})!`
+      );
     }
     return null;
   }, [paymentMethod, selectedCustomer, roundedSubtotal]);
@@ -219,7 +223,7 @@ export const PosScreen: React.FC = () => {
     if (cart.length === 0) return;
 
     if (paymentMethod === 'credit' && !selectedCustomer && !customCustomerName) {
-      alert('Tafadhali chagua mteja au andika jina la mteja anayekopa.');
+      alert(tt('Tafadhali chagua mteja au andika jina la mteja anayekopa.', 'Choose a customer or type the name of the customer taking credit.'));
       return;
     }
 
@@ -297,7 +301,7 @@ export const PosScreen: React.FC = () => {
                   onClick={() => setSearchQuery('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full hover:bg-gray-300"
                 >
-                  Futa
+                  {tt('Futa', 'Clear')}
                 </button>
               )}
             </div>
@@ -375,11 +379,11 @@ export const PosScreen: React.FC = () => {
                       {(prod.base_unit === 'kg' || prod.base_unit === 'litre') && (
                         <button
                           onClick={() => setAmountModalProduct(prod)}
-                          title="Uza kwa kiasi cha pesa (mf. Sukari ya 2,000)"
+                          title={tt('Uza kwa kiasi cha pesa (mf. Sukari ya 2,000)', 'Sell by money amount (e.g. 2,000 of sugar)')}
                           className="px-2.5 py-2 bg-amber-50 text-amber-800 hover:bg-amber-100 active:scale-95 text-xs font-bold rounded-xl border border-amber-200 transition-all flex items-center gap-1"
                         >
                           <Coins className="w-3.5 h-3.5 text-amber-600" />
-                          <span>Pesa</span>
+                          <span>{tt('Pesa', 'Money')}</span>
                         </button>
                       )}
                     </div>
@@ -426,7 +430,7 @@ export const PosScreen: React.FC = () => {
                 <div>
                   <h2 className="font-extrabold text-gray-900 text-base">{t.cart}</h2>
                   <span className="text-[11px] text-gray-400">
-                    {cart.length} {cart.length === 1 ? 'aina ya bidhaa' : 'aina za bidhaa'}
+                    {cart.length} {cart.length === 1 ? tt('aina ya bidhaa', 'item type') : tt('aina za bidhaa', 'item types')}
                   </span>
                 </div>
               </div>
@@ -437,7 +441,7 @@ export const PosScreen: React.FC = () => {
                   className="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-1"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  <span>Futa</span>
+                  <span>{tt('Futa', 'Clear')}</span>
                 </button>
               )}
             </div>
@@ -506,7 +510,7 @@ export const PosScreen: React.FC = () => {
                     onClick={() => setSelectedCustomer(null)}
                     className="text-[10px] text-emerald-600 font-semibold hover:underline"
                   >
-                    Ghairi ({selectedCustomer.name})
+                    {tt('Ghairi', 'Cancel')} ({selectedCustomer.name})
                   </button>
                 )}
               </div>
@@ -562,7 +566,7 @@ export const PosScreen: React.FC = () => {
               <label className="text-[11px] font-bold text-gray-700 flex items-center justify-between">
                 <span>{t.paymentMethod}:</span>
                 <span className="text-[10px] font-semibold text-gray-400 capitalize">
-                  {paymentMethod === 'credit' ? 'Mkopo' : paymentMethod.toUpperCase()}
+                  {paymentMethod === 'credit' ? tt('Mkopo', 'Credit') : paymentMethod.toUpperCase()}
                 </span>
               </label>
 
@@ -590,10 +594,10 @@ export const PosScreen: React.FC = () => {
                       }`}
                     >
                       <span>
-                        {pm === 'cash' ? '💵 Cash' :
+                        {pm === 'cash' ? tt('💵 Taslimu', '💵 Cash') :
                          pm === 'mpesa' ? '🟢 M-Pesa' :
                          pm === 'tigopesa' ? '🔵 Tigo' :
-                         pm === 'airtel' ? '🔴 Airtel' : '📝 Mkopo'}
+                         pm === 'airtel' ? '🔴 Airtel' : tt('📝 Mkopo', '📝 Credit')}
                       </span>
                     </button>
                   );
@@ -604,14 +608,14 @@ export const PosScreen: React.FC = () => {
               {paymentMethod === 'cash' && cart.length > 0 && (
                 <div className="bg-emerald-50/50 p-2.5 rounded-2xl border border-emerald-100/80 space-y-2 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between text-[11px] font-bold text-gray-700">
-                    <span>Pesa Iliyopokelewa (TSh):</span>
+                    <span>{tt('Pesa Iliyopokelewa (TSh):', 'Cash received (TSh):')}</span>
                     {tenderedNum > 0 && (
                       <button
                         type="button"
                         onClick={() => setCashTendered('')}
                         className="text-[10px] text-red-600 hover:underline"
                       >
-                        Futa
+                        {tt('Futa', 'Clear')}
                       </button>
                     )}
                   </div>
@@ -628,9 +632,9 @@ export const PosScreen: React.FC = () => {
                       type="button"
                       onClick={() => setCashTendered(roundedSubtotal.toString())}
                       className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-extrabold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
-                      title="Weka pesa kamilifu"
+                      title={tt('Weka pesa kamilifu', 'Fill in the exact amount')}
                     >
-                      Kamilifu
+                      {tt('Kamilifu', 'Exact')}
                     </button>
                   </div>
 
@@ -656,7 +660,7 @@ export const PosScreen: React.FC = () => {
                     <div className="flex items-center justify-between px-3 py-2 bg-emerald-100/80 border border-emerald-300 rounded-xl text-xs font-bold text-emerald-900 animate-in zoom-in-95">
                       <span className="flex items-center gap-1">
                         <Check className="w-4 h-4 text-emerald-700" />
-                        Chenji kwa Mteja:
+                        {tt('Chenji kwa Mteja:', 'Change for customer:')}
                       </span>
                       <span className="font-mono text-sm font-black text-emerald-800">
                         {formatTsh(changeDue)}
@@ -666,7 +670,7 @@ export const PosScreen: React.FC = () => {
 
                   {tenderedNum > 0 && tenderedNum < roundedSubtotal && (
                     <div className="flex items-center justify-between px-3 py-1.5 bg-amber-100/70 border border-amber-200 rounded-xl text-xs font-bold text-amber-900">
-                      <span>Baki Inayodaiwa:</span>
+                      <span>{tt('Baki Inayodaiwa:', 'Amount still due:')}</span>
                       <span className="font-mono text-xs font-bold text-amber-800">
                         {formatTsh(roundedSubtotal - tenderedNum)}
                       </span>
@@ -679,7 +683,7 @@ export const PosScreen: React.FC = () => {
               {(paymentMethod === 'mpesa' || paymentMethod === 'tigopesa' || paymentMethod === 'airtel') && (
                 <div className="bg-gray-50 p-2.5 rounded-2xl border border-gray-200 space-y-1.5 animate-in fade-in duration-150">
                   <label className="text-[11px] font-bold text-gray-700 block">
-                    Namba ya Kumbukumbu / Muamala (Hiari):
+                    {tt('Namba ya Kumbukumbu / Muamala (Hiari):', 'Transaction reference (optional):')}
                   </label>
                   <div className="relative">
                     <Smartphone className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -687,12 +691,12 @@ export const PosScreen: React.FC = () => {
                       type="text"
                       value={paymentReference}
                       onChange={e => setPaymentReference(e.target.value)}
-                      placeholder="Mf. QK8819 au Jina la Aliyetuma"
+                      placeholder={tt('Mf. QK8819 au Jina la Aliyetuma', 'e.g. QK8819 or sender name')}
                       className="w-full pl-8 pr-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs font-mono font-medium focus:border-emerald-500 focus:outline-hidden"
                     />
                   </div>
                   <p className="text-[10px] text-gray-400">
-                    Namba hii itahifadhiwa kwenye risiti na rekodi za mauzo ya dukani.
+                    {tt('Namba hii itahifadhiwa kwenye risiti na rekodi za mauzo ya dukani.', 'This reference is kept on the receipt and in the shop sales records.')}
                   </p>
                 </div>
               )}
@@ -709,7 +713,7 @@ export const PosScreen: React.FC = () => {
             {/* Cart Totals & Checkout Button */}
             <div className="pt-3 mt-2 border-t border-gray-200 space-y-2">
               <div className="flex items-center justify-between text-xs text-gray-500">
-                <span>Jumla Ndogo (Subtotal):</span>
+                <span>{tt('Jumla Ndogo (Subtotal):', 'Subtotal:')}</span>
                 <span className="font-mono font-medium">{formatTsh(rawSubtotal)}</span>
               </div>
 
@@ -722,7 +726,7 @@ export const PosScreen: React.FC = () => {
                     onChange={e => setRoundTo50(e.target.checked)}
                     className="accent-emerald-500 rounded-sm"
                   />
-                  <span>Rejesha hadi 50 TSh ya karibu:</span>
+                  <span>{tt('Rejesha hadi 50 TSh ya karibu:', 'Round to the nearest 50 TSh:')}</span>
                 </label>
                 {roundingAdjustment !== 0 && (
                   <span className="font-mono text-[11px] text-emerald-600">
@@ -732,7 +736,7 @@ export const PosScreen: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between text-base font-extrabold text-gray-900 pt-1 border-t border-dashed border-gray-200">
-                <span>JUMLA KUU:</span>
+                <span>{tt('JUMLA KUU:', 'GRAND TOTAL:')}</span>
                 <span className="text-xl font-extrabold text-emerald-600 font-mono">
                   {formatTsh(roundedSubtotal)}
                 </span>
@@ -743,7 +747,7 @@ export const PosScreen: React.FC = () => {
                 onClick={handleCheckout}
                 className="w-full py-3 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 disabled:opacity-50 disabled:pointer-events-none text-white font-extrabold text-sm rounded-2xl shadow-md shadow-emerald-500/25 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>{paymentMethod === 'credit' ? 'Thibitisha Mauzo ya Mkopo' : t.completeSale}</span>
+                <span>{paymentMethod === 'credit' ? tt('Thibitisha Mauzo ya Mkopo', 'Confirm Credit Sale') : t.completeSale}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -771,7 +775,7 @@ export const PosScreen: React.FC = () => {
             </div>
 
             <p className="text-xs text-gray-500 mb-3">
-              Mteja ameomba <span className="font-bold text-gray-800">{amountModalProduct.name}</span> ya kiasi gani? (Bei: {formatTsh(amountModalProduct.sell_price)}/{amountModalProduct.base_unit})
+              {tt('Mteja ameomba', 'Customer wants')} <span className="font-bold text-gray-800">{amountModalProduct.name}</span> {tt('ya kiasi gani?', 'worth how much?')} ({tt('Bei', 'Price')}: {formatTsh(amountModalProduct.sell_price)}/{amountModalProduct.base_unit})
             </p>
 
             {/* Quick amount suggestion chips */}
@@ -794,7 +798,7 @@ export const PosScreen: React.FC = () => {
 
             <div className="mb-4">
               <label className="text-xs font-bold text-gray-700 block mb-1">
-                Kiasi cha Pesa (TSh):
+                {tt('Kiasi cha Pesa (TSh):', 'Amount of money (TSh):')}
               </label>
               <input
                 type="number"
@@ -805,7 +809,7 @@ export const PosScreen: React.FC = () => {
               />
               {parseFloat(moneyAmountInput) > 0 && (
                 <div className="text-center text-xs text-emerald-700 font-semibold mt-1.5">
-                  Italingana na:{' '}
+                  {tt('Italingana na:', 'That equals:')}{' '}
                   <span className="font-bold font-mono">
                     {((parseFloat(moneyAmountInput) || 0) / amountModalProduct.sell_price).toFixed(3)}{' '}
                     {amountModalProduct.base_unit}
@@ -827,7 +831,7 @@ export const PosScreen: React.FC = () => {
                 onClick={handleAddByMoneyAmount}
                 className="px-4 py-2 text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl shadow-xs"
               >
-                Weka Kikapuni
+                {tt('Weka Kikapuni', 'Add to Cart')}
               </button>
             </div>
           </div>
@@ -844,28 +848,28 @@ export const PosScreen: React.FC = () => {
           <div className="p-5">
             <div className="flex items-center gap-2.5 text-red-600 mb-2">
               <AlertCircle className="w-5 h-5 shrink-0" />
-              <h3 className="font-extrabold text-sm text-gray-900">Onyo la Bidhaa Inayoisha!</h3>
+              <h3 className="font-extrabold text-sm text-gray-900">{tt('Onyo la Bidhaa Inayoisha!', 'Low Stock Warning!')}</h3>
             </div>
 
             <p className="text-xs text-gray-600 mb-3">
-              Bidhaa <span className="font-bold text-gray-900">{lowStockAlert.product.name}</span> ipo chini au imefikia kiwango cha kuagiza (Reorder Level).
+              {tt('Bidhaa', 'Product')} <span className="font-bold text-gray-900">{lowStockAlert.product.name}</span> {tt('ipo chini au imefikia kiwango cha kuagiza (Reorder Level).', 'is at or below its reorder level.')}
             </p>
 
             <div className="bg-red-50/60 p-3 rounded-2xl border border-red-100 text-xs space-y-1 mb-4">
               <div className="flex justify-between text-gray-700">
-                <span>Stoo Iliyopo Sasa:</span>
+                <span>{tt('Stoo Iliyopo Sasa:', 'Stock right now:')}</span>
                 <span className="font-mono font-bold text-red-700">
                   {formatQty(lowStockAlert.product.stock_qty, lowStockAlert.product.base_unit)}
                 </span>
               </div>
               <div className="flex justify-between text-gray-700">
-                <span>Kiwango cha Tahadhari (Reorder):</span>
+                <span>{tt('Kiwango cha Tahadhari (Reorder):', 'Reorder level:')}</span>
                 <span className="font-mono font-bold text-gray-900">
                   {formatQty(lowStockAlert.product.reorder_level, lowStockAlert.product.base_unit)}
                 </span>
               </div>
               <div className="flex justify-between text-gray-700">
-                <span>Kiasi Unachouza:</span>
+                <span>{tt('Kiasi Unachouza:', 'Quantity you are selling:')}</span>
                 <span className="font-mono font-bold text-emerald-700">
                   {lowStockAlert.unitLabel || `${lowStockAlert.factor} ${lowStockAlert.product.base_unit}`}
                 </span>
@@ -878,7 +882,7 @@ export const PosScreen: React.FC = () => {
                 onClick={() => setLowStockAlert(null)}
                 className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
               >
-                Ghairi Mauzo
+                {tt('Ghairi Mauzo', 'Cancel sale')}
               </button>
               <button
                 type="button"
@@ -895,7 +899,7 @@ export const PosScreen: React.FC = () => {
                 }}
                 className="px-4 py-2 text-xs font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl shadow-xs"
               >
-                Endelea na Mauzo
+                {tt('Endelea na Mauzo', 'Continue with sale')}
               </button>
             </div>
           </div>
@@ -938,25 +942,25 @@ export const PosScreen: React.FC = () => {
                 </h4>
                 <p className="text-[11px] text-gray-500">{settings.storeLocation}</p>
                 {settings.storePhone && (
-                  <p className="text-[10px] text-gray-400">Simu: {settings.storePhone}</p>
+                  <p className="text-[10px] text-gray-400">{tt('Simu', 'Tel')}: {settings.storePhone}</p>
                 )}
               </div>
 
               <div className="border-t border-dashed border-gray-300 pt-2 space-y-1 text-[11px]">
                 <div className="flex justify-between">
-                  <span>Risiti:</span>
+                  <span>{tt('Risiti:', 'Receipt:')}</span>
                   <span className="font-bold">{completedSale.receipt_no}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Tarehe:</span>
+                  <span>{tt('Tarehe:', 'Date:')}</span>
                   <span>{new Date(completedSale.sold_at).toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Mteja:</span>
-                  <span className="font-bold">{completedSale.customer_name || 'Taslimu'}</span>
+                  <span>{tt('Mteja:', 'Customer:')}</span>
+                  <span className="font-bold">{completedSale.customer_name || tt('Taslimu', 'Cash')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Muuzaji:</span>
+                  <span>{tt('Muuzaji:', 'Seller:')}</span>
                   <span>{completedSale.sold_by_name}</span>
                 </div>
               </div>
@@ -979,33 +983,33 @@ export const PosScreen: React.FC = () => {
               {/* Summary Totals */}
               <div className="space-y-1 pt-1 text-[11px]">
                 <div className="flex justify-between font-extrabold text-sm text-gray-900">
-                  <span>JUMLA:</span>
+                  <span>{tt('JUMLA:', 'TOTAL:')}</span>
                   <span>{formatTsh(completedSale.total)}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
-                  <span>Njia ya Malipo:</span>
+                  <span>{tt('Njia ya Malipo:', 'Payment method:')}</span>
                   <span className="capitalize font-bold">{completedSale.payment_method}</span>
                 </div>
                 {completedSale.payment_reference && (
                   <div className="flex justify-between text-gray-700 bg-gray-50 px-1 py-0.5 rounded-sm">
-                    <span>Namba ya Muamala:</span>
+                    <span>{tt('Namba ya Muamala:', 'Transaction no:')}</span>
                     <span className="font-bold font-mono">{completedSale.payment_reference}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-gray-600">
-                  <span>Kiasi Kilicholipwa:</span>
+                  <span>{tt('Kiasi Kilicholipwa:', 'Amount paid:')}</span>
                   <span className="font-bold text-emerald-700">{formatTsh(completedSale.paid_amount)}</span>
                 </div>
                 {completedSale.debt_amount > 0 && (
                   <div className="flex justify-between text-red-600 font-bold bg-red-50 p-1 rounded-sm">
-                    <span>Baki ya Deni (Mkopo):</span>
+                    <span>{tt('Baki ya Deni (Mkopo):', 'Remaining debt (credit):')}</span>
                     <span>{formatTsh(completedSale.debt_amount)}</span>
                   </div>
                 )}
               </div>
 
               <div className="text-center text-[10px] text-gray-400 pt-3 border-t border-dashed border-gray-300">
-                *** {settings.receiptFooter || 'Asante sana kwa kununua nasi! Karibu tena'} ***
+                *** {settings.receiptFooter || tt('Asante sana kwa kununua nasi! Karibu tena', 'Thank you for shopping with us! Welcome back')} ***
               </div>
             </div>
 

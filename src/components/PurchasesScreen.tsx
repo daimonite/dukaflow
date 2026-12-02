@@ -31,7 +31,8 @@ export const PurchasesScreen: React.FC = () => {
     purchases,
     suppliers,
     products,
-    addPurchase
+    addPurchase,
+    tx,
   } = useShop();
 
   const [showAddModal, setShowAddModal] = useState(false);
@@ -96,11 +97,11 @@ export const PurchasesScreen: React.FC = () => {
   const handleCreatePurchase = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedSupplierId) {
-      alert('Tafadhali chagua msambazaji.');
+      alert(tx('Tafadhali chagua msambazaji.'));
       return;
     }
     if (purchaseRows.length === 0) {
-      alert('Weka walau bidhaa moja iliyonunuliwa.');
+      alert(tx('Weka walau bidhaa moja iliyonunuliwa.'));
       return;
     }
 
@@ -141,17 +142,17 @@ export const PurchasesScreen: React.FC = () => {
         <div>
           <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">
             <FileText className="w-5 h-5 text-emerald-600" />
-            <span>{t.purchases} (Kuweka Mzigo & Risiti za Ununuzi)</span>
+            <span>{t.purchases} {tx('(Kuweka Mzigo & Risiti za Ununuzi)')}</span>
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Rekodi ununuzi wa mizigo kwa magunia/katoni na ufuatilie picha za risiti za maduka ya jumla.
+            {tx('Rekodi ununuzi wa mizigo kwa magunia/katoni na ufuatilie picha za risiti za maduka ya jumla.')}
           </p>
         </div>
 
         <button
           onClick={() => {
             if (suppliers.length === 0) {
-              alert('Tafadhali ongeza msambazaji kwanza kwenye Daftari la Wadaiji.');
+              alert(tx('Tafadhali ongeza msambazaji kwanza kwenye Daftari la Wadaiji.'));
               return;
             }
             setSelectedSupplierId(suppliers[0]?.id || '');
@@ -160,14 +161,14 @@ export const PurchasesScreen: React.FC = () => {
           className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-xs shadow-emerald-500/20 flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          <span>Rekodi Ununuzi Mpya</span>
+          <span>{tx('Rekodi Ununuzi Mpya')}</span>
         </button>
       </div>
 
       {/* Purchases List */}
       <div className="bg-white rounded-3xl border border-emerald-100 shadow-xs overflow-hidden">
         <div className="p-4 border-b border-gray-100 flex items-center justify-between">
-          <span className="font-extrabold text-sm text-gray-800">Historia ya Risiti za Mizigo</span>
+          <span className="font-extrabold text-sm text-gray-800">{tx('Historia ya Risiti za Mizigo')}</span>
           <span className="text-xs text-gray-500">{purchases.length} Risiti</span>
         </div>
 
@@ -225,7 +226,7 @@ export const PurchasesScreen: React.FC = () => {
                     <button
                       onClick={() => setViewReceiptUrl(pur.receipt_url!)}
                       className="p-1.5 border border-emerald-200 rounded-xl hover:bg-emerald-50 text-emerald-600"
-                      title="Tazama Picha ya Risiti"
+                      title={tx('Tazama Picha ya Risiti')}
                     >
                       <ImageIcon className="w-5 h-5" />
                     </button>
@@ -253,13 +254,13 @@ export const PurchasesScreen: React.FC = () => {
       <Modal
         isOpen={showAddModal}
         onClose={() => setShowAddModal(false)}
-        title="Rekodi Ununuzi wa Mzigo Mpya"
+        title={tx('Rekodi Ununuzi wa Mzigo Mpya')}
         maxWidth="max-w-2xl"
       >
         <form onSubmit={handleCreatePurchase} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Msambazaji (Supplier):</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Msambazaji (Supplier):')}</label>
               <select
                 value={selectedSupplierId}
                 onChange={e => setSelectedSupplierId(e.target.value)}
@@ -272,7 +273,7 @@ export const PurchasesScreen: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Namba ya Risiti/Invoice:</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Namba ya Risiti/Invoice:')}</label>
               <input
                 type="text"
                 value={invoiceNo}
@@ -286,14 +287,14 @@ export const PurchasesScreen: React.FC = () => {
           {/* Dynamic Purchase Item Rows */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold text-gray-700">Bidhaa Zilizomo kwenye Mzigo:</label>
+              <label className="text-xs font-bold text-gray-700">{tx('Bidhaa Zilizomo kwenye Mzigo:')}</label>
               <button
                 type="button"
                 onClick={addPurchaseRow}
                 className="text-xs font-bold text-emerald-600 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Ongeza Aina Nyingine</span>
+                <span>{tx('Ongeza Aina Nyingine')}</span>
               </button>
             </div>
 
@@ -306,7 +307,7 @@ export const PurchasesScreen: React.FC = () => {
                   <div key={idx} className="p-3 bg-emerald-50/40 rounded-2xl border border-emerald-100 space-y-2">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <div className="sm:col-span-1">
-                        <label className="text-[10px] font-bold text-gray-600 block">Bidhaa:</label>
+                        <label className="text-[10px] font-bold text-gray-600 block">{tx('Bidhaa:')}</label>
                         <select
                           value={row.productId}
                           onChange={e => {
@@ -327,12 +328,12 @@ export const PurchasesScreen: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="text-[10px] font-bold text-gray-600 block">Kipimo cha Kununua:</label>
+                        <label className="text-[10px] font-bold text-gray-600 block">{tx('Kipimo cha Kununua:')}</label>
                         <input
                           type="text"
                           value={row.unitLabel}
                           onChange={e => updatePurchaseRow(idx, { unitLabel: e.target.value })}
-                          placeholder="Mf. Gunia 50kg"
+                          placeholder={tx('Mf. Gunia 50kg')}
                           className="w-full px-2 py-1.5 rounded-lg border border-gray-200 text-xs bg-white"
                         />
                       </div>
@@ -352,7 +353,7 @@ export const PurchasesScreen: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
                       <div>
-                        <label className="text-[10px] font-bold text-gray-600 block">Idadi Iliyonunuliwa:</label>
+                        <label className="text-[10px] font-bold text-gray-600 block">{tx('Idadi Iliyonunuliwa:')}</label>
                         <input
                           type="number"
                           value={row.qtyBought}
@@ -362,7 +363,7 @@ export const PurchasesScreen: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="text-[10px] font-bold text-gray-600 block">Bei kwa Kila Kipimo (TSh):</label>
+                        <label className="text-[10px] font-bold text-gray-600 block">{tx('Bei kwa Kila Kipimo (TSh):')}</label>
                         <input
                           type="number"
                           value={row.unitCost}
@@ -381,7 +382,7 @@ export const PurchasesScreen: React.FC = () => {
                             onClick={() => removePurchaseRow(idx)}
                             className="text-red-500 hover:text-red-700 text-xs font-bold cursor-pointer"
                           >
-                            Futa
+                            {tx('Futa')}
                           </button>
                         )}
                       </div>
@@ -395,13 +396,13 @@ export const PurchasesScreen: React.FC = () => {
           {/* Payments & receipt photo */}
           <div className="p-3.5 bg-gray-50 rounded-2xl border border-gray-200/70 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-gray-700">Jumla Kuu ya Mzigo:</span>
+              <span className="text-xs font-bold text-gray-700">{tx('Jumla Kuu ya Mzigo:')}</span>
               <span className="text-base text-emerald-600 font-mono font-black">{formatTsh(calculatedTotalCost)}</span>
             </div>
 
             {/* Quick Tender Options */}
             <div>
-              <span className="text-[11px] font-semibold text-gray-500 block mb-1.5">Chagua jinsi ya kurekodi malipo:</span>
+              <span className="text-[11px] font-semibold text-gray-500 block mb-1.5">{tx('Chagua jinsi ya kurekodi malipo:')}</span>
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
@@ -415,7 +416,7 @@ export const PurchasesScreen: React.FC = () => {
                   onClick={() => setPaidAmountInput(Math.round(calculatedTotalCost / 2).toString())}
                   className="py-1.5 px-2 bg-white hover:bg-amber-50 border border-gray-200 rounded-xl text-xs font-bold text-amber-800 transition-colors"
                 >
-                  Nusu Deni (50%)
+                  {tx('Nusu Deni (50%)')}
                 </button>
                 <button
                   type="button"
@@ -429,7 +430,7 @@ export const PurchasesScreen: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] text-gray-700 font-bold block mb-1">Kiasi Kilicholipwa Sasa (TSh):</label>
+                <label className="text-[11px] text-gray-700 font-bold block mb-1">{tx('Kiasi Kilicholipwa Sasa (TSh):')}</label>
                 <input
                   type="number"
                   value={paidAmountInput}
@@ -440,7 +441,7 @@ export const PurchasesScreen: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] text-gray-700 font-bold block mb-1">Picha ya Risiti (Hiari):</label>
+                <label className="text-[11px] text-gray-700 font-bold block mb-1">{tx('Picha ya Risiti (Hiari):')}</label>
                 <input
                   type="file"
                   accept="image/*"
@@ -449,7 +450,7 @@ export const PurchasesScreen: React.FC = () => {
                   className="w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
                 />
                 {receiptImage && (
-                  <span className="text-[10px] text-emerald-600 font-bold block mt-1">Picha imepakiwa kikamilifu</span>
+                  <span className="text-[10px] text-emerald-600 font-bold block mt-1">{tx('Picha imepakiwa kikamilifu')}</span>
                 )}
               </div>
             </div>
@@ -461,7 +462,7 @@ export const PurchasesScreen: React.FC = () => {
                   ? 'bg-amber-50 text-amber-900 border border-amber-200'
                   : 'bg-emerald-50 text-emerald-900 border border-emerald-200'
               }`}>
-                <span>Hali ya Malipo:</span>
+                <span>{tx('Hali ya Malipo:')}</span>
                 <span>
                   {calculatedTotalCost - (parseFloat(paidAmountInput) || 0) > 0
                     ? `Deni la Msambazaji: ${formatTsh(calculatedTotalCost - (parseFloat(paidAmountInput) || 0))}`
@@ -472,12 +473,12 @@ export const PurchasesScreen: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo ya Ziada (Hiari):</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo ya Ziada (Hiari):')}</label>
             <input
               type="text"
               value={purchaseNote}
               onChange={e => setPurchaseNote(e.target.value)}
-              placeholder="Mf. Baki 85,000 tutalipa Ijumaa baada ya mauzo"
+              placeholder={tx('Mf. Baki 85,000 tutalipa Ijumaa baada ya mauzo')}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
             />
           </div>
@@ -488,13 +489,13 @@ export const PurchasesScreen: React.FC = () => {
               onClick={() => setShowAddModal(false)}
               className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
             >
-              Ghairi
+              {tx('Ghairi')}
             </button>
             <button
               type="submit"
               className="px-5 py-2 text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl shadow-xs"
             >
-              Hifadhi Mzigo
+              {tx('Hifadhi Mzigo')}
             </button>
           </div>
         </form>
@@ -504,13 +505,13 @@ export const PurchasesScreen: React.FC = () => {
       <Modal
         isOpen={!!viewReceiptUrl}
         onClose={() => setViewReceiptUrl(null)}
-        title="Picha ya Risiti"
+        title={tx('Picha ya Risiti')}
         maxWidth="max-w-lg"
       >
         {viewReceiptUrl && (
           <img
             src={viewReceiptUrl}
-            alt="Receipt"
+            alt={tx('Receipt')}
             className="w-full max-h-[70vh] object-contain rounded-2xl"
           />
         )}

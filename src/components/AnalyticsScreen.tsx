@@ -41,7 +41,8 @@ export const AnalyticsScreen: React.FC = () => {
     customers,
     exportSalesCSV,
     exportDatabaseJSON,
-    currentRole
+    currentRole,
+    tx,
   } = useShop();
 
   // 1. Daily Sales Trend (past 14 days)
@@ -158,10 +159,10 @@ export const AnalyticsScreen: React.FC = () => {
         <div>
           <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-emerald-600" />
-            <span>Takwimu & Uchambuzi wa Faida (Analytics)</span>
+            <span>{tx('Takwimu & Uchambuzi wa Faida (Analytics)')}</span>
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Tathmini halisi ya mapato, faida ghafi (gross profit), matumizi na faida halisi (net profit).
+            {tx('Tathmini halisi ya mapato, faida ghafi (gross profit), matumizi na faida halisi (net profit).')}
           </p>
         </div>
 
@@ -171,7 +172,7 @@ export const AnalyticsScreen: React.FC = () => {
             className="px-3.5 py-2 bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download className="w-4 h-4 text-emerald-600" />
-            <span>Pakua Mauzo (CSV / Excel)</span>
+            <span>{tx('Pakua Mauzo (CSV / Excel)')}</span>
           </button>
 
           <button
@@ -179,7 +180,7 @@ export const AnalyticsScreen: React.FC = () => {
             className="px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download className="w-4 h-4 text-gray-600" />
-            <span>Download data backup</span>
+            <span>{tx('Download data backup')}</span>
           </button>
         </div>
       </div>
@@ -189,33 +190,33 @@ export const AnalyticsScreen: React.FC = () => {
         {/* Gross Revenue */}
         <div className="bg-white p-4 rounded-3xl border border-emerald-100 shadow-xs">
           <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
-            Jumla ya Mapato (Revenue)
+            {tx('Jumla ya Mapato (Revenue)')}
           </span>
           <div className="text-2xl font-black text-gray-950 mt-1 font-mono">
             {formatTsh(financialSummary.totalRevenue)}
           </div>
           <span className="text-[11px] text-gray-500 mt-0.5 block">
-            Mauzo yote yaliyofanyika
+            {tx('Mauzo yote yaliyofanyika')}
           </span>
         </div>
 
         {/* Cost of Goods Sold */}
         <div className="bg-white p-4 rounded-3xl border border-emerald-100 shadow-xs">
           <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
-            Gharama ya Bidhaa (COGS)
+            {tx('Gharama ya Bidhaa (COGS)')}
           </span>
           <div className="text-2xl font-black text-gray-600 mt-1 font-mono">
             {formatTsh(financialSummary.totalCostOfGoods)}
           </div>
           <span className="text-[11px] text-gray-400 mt-0.5 block">
-            Bei za kununua wakati wa mauzo
+            {tx('Bei za kununua wakati wa mauzo')}
           </span>
         </div>
 
         {/* Operating Expenses */}
         <div className="bg-white p-4 rounded-3xl border border-emerald-100 shadow-xs">
           <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
-            Matumizi ya Duka (Expenses)
+            {tx('Matumizi ya Duka (Expenses)')}
           </span>
           <div className="text-2xl font-black text-red-600 mt-1 font-mono">
             -{formatTsh(financialSummary.totalExpenses)}
@@ -228,13 +229,13 @@ export const AnalyticsScreen: React.FC = () => {
         {/* Net Operating Profit */}
         <div className={`bg-gradient-to-br text-white p-4 rounded-3xl shadow-sm ${financialSummary.netOperatingProfit >= 0 ? 'from-emerald-600 to-emerald-700' : 'from-red-600 to-red-700'}`}>
           <span className="text-xs font-semibold text-white/75 uppercase tracking-wider block">
-            Faida Halisi ya Duka (Net Profit)
+            {tx('Faida Halisi ya Duka (Net Profit)')}
           </span>
           <div className="text-2xl font-black mt-1 font-mono">
             {formatTsh(financialSummary.netOperatingProfit)}
           </div>
           <span className="text-[11px] text-white/75 mt-0.5 block">
-            Faida ghafi kutoa matumizi ya duka
+            {tx('Faida ghafi kutoa matumizi ya duka')}
           </span>
         </div>
       </div>
@@ -244,16 +245,16 @@ export const AnalyticsScreen: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-bold text-emerald-950">
           <span className="flex items-center gap-1.5">
             <span className="text-base">🧮</span>
-            <span>Ufafanuzi wa Hesabu ya Faida:</span>
+            <span>{tx('Ufafanuzi wa Hesabu ya Faida:')}</span>
           </span>
           <span className="font-mono text-emerald-700 bg-white px-2.5 py-1 rounded-xl border border-emerald-200 shadow-2xs">
-            Faida Halisi = Mauzo - Gharama za Kununua (COGS) - Matumizi
+            {tx('Faida Halisi = Mauzo - Gharama za Kununua (COGS) - Matumizi')}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs pt-1">
           <span className="bg-white px-2 py-1 rounded-lg border border-gray-200 font-bold text-gray-800">
-            {formatTsh(financialSummary.totalRevenue)} (Mauzo)
+            {formatTsh(financialSummary.totalRevenue)} {tx('(Mauzo)')}
           </span>
           <span className="text-gray-400 font-bold">-</span>
           <span className="bg-white px-2 py-1 rounded-lg border border-gray-200 font-bold text-gray-600">
@@ -261,16 +262,16 @@ export const AnalyticsScreen: React.FC = () => {
           </span>
           <span className="text-gray-400 font-bold">-</span>
           <span className="bg-white px-2 py-1 rounded-lg border border-gray-200 font-bold text-red-600">
-            {formatTsh(financialSummary.totalExpenses)} (Matumizi)
+            {formatTsh(financialSummary.totalExpenses)} {tx('(Matumizi)')}
           </span>
           <span className="text-gray-400 font-bold">=</span>
           <span className="bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-black shadow-2xs">
-            {formatTsh(financialSummary.netOperatingProfit)} (Faida Halisi)
+            {formatTsh(financialSummary.netOperatingProfit)} {tx('(Faida Halisi)')}
           </span>
         </div>
 
         <p className="text-[11px] text-gray-500 pt-1">
-          ✓ <strong>Ulinzi wa Historia:</strong> Kila mauzo yanapofanyika, bei ya kununua (cost price) inanakiliwa papo hapo. Kubadilisha bei ya bidhaa leo au kesho hakubadili kamwe faida ya mauzo yaliyopita.
+          ✓ <strong>{tx('Ulinzi wa Historia:')}</strong> {tx('Kila mauzo yanapofanyika, bei ya kununua (cost price) inanakiliwa papo hapo. Kubadilisha bei ya bidhaa leo au kesho hakubadili kamwe faida ya mauzo yaliyopita.')}
         </p>
       </div>
 
@@ -280,9 +281,9 @@ export const AnalyticsScreen: React.FC = () => {
           <div>
             <h3 className="font-extrabold text-sm text-gray-900 flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-emerald-600" />
-              <span>Mwenendo wa Mauzo ya Kila Siku (Siku 14 Zilizopita)</span>
+              <span>{tx('Mwenendo wa Mauzo ya Kila Siku (Siku 14 Zilizopita)')}</span>
             </h3>
-            <p className="text-xs text-gray-400">Mapato dhidi ya faida ya kila siku</p>
+            <p className="text-xs text-gray-400">{tx('Mapato dhidi ya faida ya kila siku')}</p>
           </div>
         </div>
 
@@ -325,9 +326,9 @@ export const AnalyticsScreen: React.FC = () => {
         {/* Top Products Bar Chart (7 cols) */}
         <div className="lg:col-span-7 bg-white p-4 sm:p-5 rounded-3xl border border-emerald-100 shadow-xs space-y-3">
           <h3 className="font-extrabold text-sm text-gray-900">
-            Bidhaa Zinazoongoza kwa Mauzo (Top Sellers)
+            {tx('Bidhaa Zinazoongoza kwa Mauzo (Top Sellers)')}
           </h3>
-          <p className="text-xs text-gray-400">Bidhaa 8 zinazozalisha mapato makubwa zaidi</p>
+          <p className="text-xs text-gray-400">{tx('Bidhaa 8 zinazozalisha mapato makubwa zaidi')}</p>
 
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -348,13 +349,13 @@ export const AnalyticsScreen: React.FC = () => {
         {/* Category Share Pie Chart (5 cols) */}
         <div className="lg:col-span-5 bg-white p-4 sm:p-5 rounded-3xl border border-emerald-100 shadow-xs space-y-3">
           <h3 className="font-extrabold text-sm text-gray-900">
-            Mgawanyo wa Mauzo kwa Makundi (Categories)
+            {tx('Mgawanyo wa Mauzo kwa Makundi (Categories)')}
           </h3>
-          <p className="text-xs text-gray-400">Asilimia ya kila kundi kwenye duka</p>
+          <p className="text-xs text-gray-400">{tx('Asilimia ya kila kundi kwenye duka')}</p>
 
           <div className="h-64 w-full flex items-center justify-center">
             {categoryData.length === 0 ? (
-              <span className="text-xs text-gray-400">Hakuna data ya kutosha</span>
+              <span className="text-xs text-gray-400">{tx('Hakuna data ya kutosha')}</span>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>

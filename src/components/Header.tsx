@@ -22,12 +22,12 @@ const SCREEN_LABELS: Record<string, { sw: string; en: string; emoji: string }> =
   admin:     { sw: 'Ukaguzi & Usimamizi',   en: 'Audit Log & Admin',      emoji: '🔐' },
 };
 
-const CLOUD_DOT: Record<string, { className: string; title: string }> = {
-  saving:  { className: 'bg-amber-400', title: 'Inahifadhi kwenye wingu…' },
-  saved:   { className: 'bg-emerald-500', title: 'Imehifadhiwa' },
-  offline: { className: 'bg-amber-400', title: 'Imehifadhiwa kwenye kifaa' },
-  error:   { className: 'bg-red-500', title: 'Haikuweza kuhifadhi' },
-  idle:    { className: 'bg-white/40', title: '' },
+const CLOUD_DOT: Record<string, { className: string; title: [string, string] }> = {
+  saving:  { className: 'bg-amber-400', title: ['Inahifadhi kwenye wingu…', 'Saving to the cloud…'] },
+  saved:   { className: 'bg-emerald-500', title: ['Imehifadhiwa', 'Saved'] },
+  offline: { className: 'bg-amber-400', title: ['Imehifadhiwa kwenye kifaa', 'Saved on this device'] },
+  error:   { className: 'bg-red-500', title: ['Haikuweza kuhifadhi', 'Could not save'] },
+  idle:    { className: 'bg-white/40', title: ['', ''] },
 };
 
 export const Header: React.FC<{
@@ -35,14 +35,15 @@ export const Header: React.FC<{
   setActiveTab: (tab: string) => void;
   onMenuClick: () => void;
 }> = ({ activeTab, setActiveTab, onMenuClick }) => {
-  const { language, setLanguage, t, auditLogs, products } = useShop();
+  const { language, setLanguage, t, tt, auditLogs, products } = useShop();
   const { cloudStatus, signOut } = useAuth();
   const [showNotifications, setShowNotifications] = useState(false);
 
   const currentScreen = SCREEN_LABELS[activeTab] || SCREEN_LABELS.pos;
   const lowStockCount = products.filter(p => p.stock_qty <= p.reorder_level).length;
   const alertLogs = auditLogs.filter(l => l.severity === 'alert').slice(0, 5);
-  const cloudDot = CLOUD_DOT[cloudStatus] || CLOUD_DOT.idle;
+  const cloudDotEntry = CLOUD_DOT[cloudStatus] || CLOUD_DOT.idle;
+  const cloudDot = { className: cloudDotEntry.className, title: tt(cloudDotEntry.title[0], cloudDotEntry.title[1]) };
 
   return (
     <header className="sticky top-0 z-40 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-900 border-b border-emerald-950/60 shadow-lg shadow-emerald-950/20">
@@ -54,8 +55,8 @@ export const Header: React.FC<{
             <button
               onClick={onMenuClick}
               className="flex items-center justify-center w-10 h-10 flex-shrink-0 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all btn-press"
-              aria-label="Open navigation menu"
-              title="Fungua Menyu ya Pembeni (Sidebar Navigation)"
+              aria-label={tt('Fungua menyu', 'Open navigation menu')}
+              title={tt('Fungua menyu ya pembeni', 'Open sidebar navigation')}
             >
               <Menu className="w-4 h-4 text-emerald-300" />
             </button>
@@ -78,7 +79,7 @@ export const Header: React.FC<{
               className="hidden lg:flex items-center gap-1.5 flex-shrink-0 bg-emerald-500/20 text-emerald-100 border border-emerald-400/40 px-2.5 py-1.5 rounded-xl hover:bg-emerald-500/30 transition-colors text-xs"
             >
               <AlertTriangle className="w-3.5 h-3.5 animate-pulse text-emerald-300" />
-              <span className="font-bold">{lowStockCount} {t.lowStockNotice}</span>
+              <span className="font-bold">              {lowStockCount} {tt('bidhaa zina stoo ndogo', 'low stock alerts')}</span>
             </button>
           )}
 
@@ -98,7 +99,7 @@ export const Header: React.FC<{
             <button
               onClick={() => setLanguage(language === 'sw' ? 'en' : 'sw')}
               className="flex items-center gap-1 text-xs font-semibold px-2 h-10 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 hover:text-white transition-colors text-white/90"
-              title="Badili Lugha / Switch Language"
+              title={tt('Badili lugha', 'Switch language')}
             >
               <Globe className="w-3.5 h-3.5" />
               <span className="uppercase">{language}</span>
@@ -109,7 +110,7 @@ export const Header: React.FC<{
               <button
                 onClick={() => setShowNotifications(!showNotifications)}
                 className="relative flex items-center justify-center w-10 h-10 rounded-xl text-white/85 hover:bg-white/15 hover:text-white border border-white/15 transition-colors"
-                title="Arifa za Mabadiliko / Audit Alerts"
+                title={tt('Arifa za mabadiliko', 'Audit alerts')}
               >
                 <Bell className="w-4 h-4" />
                 {alertLogs.length > 0 && (
@@ -122,7 +123,7 @@ export const Header: React.FC<{
               {showNotifications && (
                 <div className="fixed sm:absolute right-2 sm:right-0 top-16 sm:top-auto mt-0 sm:mt-2 w-[calc(100vw-1.5rem)] sm:w-80 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 z-50">
                   <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-                    <span className="font-bold text-xs text-gray-800">Arifa Muhimu za Mfumo (Audit)</span>
+                    <span className="font-bold text-xs text-gray-800">{tt('Arifa muhimu za mfumo', 'Important system alerts')}</span>
                     <button
                       onClick={() => {
                         setShowNotifications(false);
@@ -130,12 +131,12 @@ export const Header: React.FC<{
                       }}
                       className="text-[11px] text-emerald-600 hover:underline font-semibold"
                     >
-                      Tazama Zote
+                      {tt('Tazama zote', 'View all')}
                     </button>
                   </div>
                   <div className="mt-2 space-y-2 max-h-64 overflow-y-auto">
                     {alertLogs.length === 0 ? (
-                      <p className="text-xs text-gray-400 py-3 text-center">Hakuna arifa za dharura kwa sasa.</p>
+                      <p className="text-xs text-gray-400 py-3 text-center">{tt('Hakuna arifa za dharura kwa sasa.', 'No urgent alerts right now.')}</p>
                     ) : (
                       alertLogs.map(log => (
                         <div key={log.id} className="p-2 bg-emerald-50/60 rounded-xl border border-emerald-100 text-xs">
@@ -144,7 +145,7 @@ export const Header: React.FC<{
                             <span className="text-[10px] text-gray-500">{new Date(log.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                           </div>
                           <p className="text-gray-700 mt-0.5 text-[11px]">{log.reason}</p>
-                          <div className="text-[10px] text-gray-400 mt-1">na {log.user_name}</div>
+                          <div className="text-[10px] text-gray-400 mt-1">{tt('na', 'by')} {log.user_name}</div>
                         </div>
                       ))
                     )}
@@ -156,8 +157,8 @@ export const Header: React.FC<{
             <button
               onClick={() => void signOut()}
               className="flex items-center justify-center w-10 h-10 rounded-xl text-white/85 hover:bg-red-500/25 hover:text-white border border-white/15 transition-colors"
-              title="Sign out"
-              aria-label="Sign out"
+              title={tt('Toka kwenye akaunti', 'Sign out')}
+              aria-label={tt('Toka kwenye akaunti', 'Sign out')}
             >
               <LogOut className="w-4 h-4" />
             </button>

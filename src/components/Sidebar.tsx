@@ -42,7 +42,7 @@ interface NavGroup {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeTab, onClose, onNavigate }) => {
-  const { t, currentUser, settings, products, customers, sales, auditLogs } = useShop();
+  const { tt, currentUser, settings, products, customers, sales, auditLogs } = useShop();
   const { isOnline } = useSync();
 
   const sidebarRef = useRef<HTMLDivElement>(null);
@@ -88,32 +88,32 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeTab, onClose, on
 
   const navGroups: NavGroup[] = [
     {
-      label: 'Mauzo & Fedha',
+      label: tt('Mauzo & Fedha', 'Sales & Money'),
       items: [
-        { id: 'pos',      label: 'Mauzo ya Haraka',   icon: ShoppingCart, description: '10-Second POS Sale' },
-        { id: 'calendar', label: 'Dashibodi / Kalenda', icon: Calendar,    description: 'Daily Revenue & Calendar' },
-        { id: 'analytics',label: 'Takwimu & Faida',    icon: BarChart3,   description: 'Profit Analytics' },
+        { id: 'pos',      label: tt('Mauzo ya Haraka', 'Quick POS Sale'),   icon: ShoppingCart, description: tt('Uza kwa sekunde 10', '10-Second POS Sale') },
+        { id: 'calendar', label: tt('Dashibodi / Kalenda', 'Dashboard & Calendar'), icon: Calendar,    description: tt('Mauzo ya kila siku', 'Daily Revenue & Calendar') },
+        { id: 'analytics',label: tt('Takwimu & Faida', 'Analytics & Profit'),    icon: BarChart3,   description: tt('Uchambuzi wa faida', 'Profit Analytics') },
       ],
     },
     {
-      label: 'Stoo & Ununuzi',
+      label: tt('Stoo & Ununuzi', 'Stock & Purchasing'),
       items: [
-        { id: 'stock',    label: 'Stoo & Bidhaa',     icon: Package,  badge: lowStockCount, badgeColor: 'bg-red-500',   description: 'Inventory & Pricing' },
-        { id: 'purchases',label: 'Ununuzi wa Mzigo',  icon: FileText,                                                   description: 'Purchases & Suppliers' },
+        { id: 'stock',    label: tt('Stoo & Bidhaa', 'Stock & Products'),     icon: Package,  badge: lowStockCount, badgeColor: 'bg-red-500',   description: tt('Bidhaa na bei', 'Inventory & Pricing') },
+        { id: 'purchases',label: tt('Ununuzi wa Mzigo', 'Stock Purchases'),  icon: FileText,                                                   description: tt('Manunuzi na wasambazaji', 'Purchases & Suppliers') },
       ],
     },
     {
-      label: 'Madeni & Matumizi',
+      label: tt('Madeni & Matumizi', 'Debts & Spending'),
       items: [
-        { id: 'debtors',  label: 'Madeni & Wasambazaji', icon: Users, badge: debtorsCount, badgeColor: 'bg-amber-500', description: 'Customer & Supplier Ledger' },
-        { id: 'expenses', label: 'Matumizi & Mwenyewe',  icon: Wallet,                                                 description: 'Expenses & Owner Drawings' },
+        { id: 'debtors',  label: tt('Madeni & Wasambazaji', 'Debtors & Creditors'), icon: Users, badge: debtorsCount, badgeColor: 'bg-amber-500', description: tt('Daftari la wateja na wasambazaji', 'Customer & Supplier Ledger') },
+        { id: 'expenses', label: tt('Matumizi & Mwenyewe', 'Expenses & Drawings'),  icon: Wallet,                                                 description: tt('Matumizi na vya nyumbani', 'Expenses & Owner Drawings') },
       ],
     },
     {
-      label: 'Umeme & Usimamizi',
+      label: tt('Umeme & Usimamizi', 'Power & Admin'),
       items: [
-        { id: 'power', label: 'Bili ya Umeme (LUKU)', icon: Zap, description: 'Sub-Meter Power Billing' },
-        { id: 'admin', label: 'Ukaguzi & Usimamizi',  icon: Shield, badge: alertCount, badgeColor: 'bg-emerald-600', description: 'Audit Log & Roles' },
+        { id: 'power', label: tt('Bili ya Umeme (LUKU)', 'Community Power Billing'), icon: Zap, description: tt('Mita ndogo za umeme', 'Sub-Meter Power Billing') },
+        { id: 'admin', label: tt('Ukaguzi & Usimamizi', 'Audit Log & Admin'),  icon: Shield, badge: alertCount, badgeColor: 'bg-emerald-600', description: tt('Kumbukumbu na nafasi', 'Audit Log & Roles') },
       ],
     },
   ];
@@ -136,7 +136,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeTab, onClose, on
           closing ? 'sidebar-close' : 'sidebar-open'
         }`}
         role="navigation"
-        aria-label="Main Navigation"
+        aria-label={tt('Menyu kuu', 'Main navigation')}
       >
         {/* ── Sidebar Header ── */}
         <div className={`bg-gradient-to-br ${roleColor} p-4 pt-10 pb-5 flex-shrink-0`}>
@@ -155,36 +155,36 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeTab, onClose, on
             <button
               onClick={handleClose}
               className="w-8 h-8 flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 transition-colors"
-              aria-label="Close sidebar"
+              aria-label={tt('Funga menyu', 'Close sidebar')}
             >
               <X className="w-4 h-4 text-white" />
             </button>
           </div>
 
           <div className="w-full text-left bg-white/15 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
-            <div className="text-white/80 text-[10px] font-semibold uppercase tracking-wider mb-1">Akaunti ya biashara</div>
+            <div className="text-white/80 text-[10px] font-semibold uppercase tracking-wider mb-1">{tt('Akaunti ya biashara', 'Business account')}</div>
             <div className="text-white font-bold text-sm">{currentUser.name}</div>
-            <div className="text-white/90 text-xs mt-0.5 font-medium">Mmiliki · ameingia</div>
+            <div className="text-white/90 text-xs mt-0.5 font-medium">{tt('Mmiliki · ameingia', 'Owner · signed in')}</div>
           </div>
         </div>
 
         {/* ── Quick Stats Strip ── */}
         <div className="flex items-stretch bg-gray-50 border-b border-gray-100 flex-shrink-0">
           <div className="flex-1 p-2.5 text-center border-r border-gray-100">
-            <div className="text-[10px] text-gray-500 font-medium">Leo</div>
+            <div className="text-[10px] text-gray-500 font-medium">{tt('Leo', 'Today')}</div>
             <div className="text-gray-900 font-bold text-sm font-mono">{formatTsh(todayRevenue)}</div>
           </div>
           {(
             <div className="flex-1 p-2.5 text-center border-r border-gray-100">
-              <div className="text-[10px] text-gray-500 font-medium">Faida</div>
+              <div className="text-[10px] text-gray-500 font-medium">{tt('Faida', 'Profit')}</div>
               <div className="text-emerald-700 font-bold text-sm font-mono">{formatTsh(todayProfit)}</div>
             </div>
           )}
           <div className="flex-1 p-2.5 text-center">
-            <div className="text-[10px] text-gray-500 font-medium">Mtandao</div>
+            <div className="text-[10px] text-gray-500 font-medium">{tt('Mtandao', 'Network')}</div>
             <div className={`font-bold text-xs flex items-center justify-center gap-1 mt-0.5 ${isOnline ? 'text-emerald-600' : 'text-amber-600'}`}>
               {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-              {isOnline ? 'Online' : 'Offline'}
+              {isOnline ? tt('Mtandaoni', 'Online') : tt('Nje ya mtandao', 'Offline')}
             </div>
           </div>
         </div>
@@ -250,12 +250,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, activeTab, onClose, on
               className="w-full flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-xl px-3 py-2 text-xs font-semibold mb-3 hover:bg-red-100 transition-colors btn-press"
             >
               <AlertTriangle className="w-3.5 h-3.5 animate-pulse" />
-              {lowStockCount} bidhaa zina stoo ndogo! Agiza sasa.
+              {lowStockCount} {tt('bidhaa zina stoo ndogo! Agiza sasa.', 'products are low on stock! Reorder now.')}
               <ChevronRight className="w-3 h-3 ml-auto" />
             </button>
           )}
           <div className="text-[10px] text-gray-400 text-center">
-            DukaSmart v1.0 · Arusha, Tanzania 🇹🇿
+            DukaSmart v1.0 · {tt('Arusha, Tanzania', 'Arusha, Tanzania')} 🇹🇿
           </div>
         </div>
       </aside>

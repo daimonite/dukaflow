@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Layers, X } from 'lucide-react';
 import { Modal } from './Modal';
+import { useShop } from '../context/ShopContext';
 import { Product } from '../types';
 import { BUSINESS_TYPES, BusinessType } from '../data/businessCatalog';
 import { buildCatalogProducts, CatalogRow, catalogRowKey } from '../utils/productDefaults';
@@ -18,6 +19,7 @@ export const CatalogPickerModal: React.FC<CatalogPickerModalProps> = ({
   products,
   onCommit,
 }) => {
+  const { tx } = useShop();
   const [type, setType] = useState<BusinessType | null>(null);
   const [rows, setRows] = useState<Record<string, CatalogRow>>({});
 
@@ -70,14 +72,14 @@ export const CatalogPickerModal: React.FC<CatalogPickerModalProps> = ({
               <Layers className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-display font-bold text-base text-gray-900">Ongeza Bidhaa kwa Orodha</h3>
-              <p className="text-xs text-gray-500">Chagua aina ya biashara, kisha bidhaa zako</p>
+              <h3 className="font-display font-bold text-base text-gray-900">{tx('Ongeza Bidhaa kwa Orodha')}</h3>
+              <p className="text-xs text-gray-500">{tx('Chagua aina ya biashara, kisha bidhaa zako')}</p>
             </div>
           </div>
           <button
             onClick={close}
             className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 flex-shrink-0"
-            aria-label="Funga"
+            aria-label={tx('Funga')}
           >
             <X className="w-4 h-4" />
           </button>
@@ -143,7 +145,7 @@ export const CatalogPickerModal: React.FC<CatalogPickerModalProps> = ({
                     {!inStock && row.checked && (
                       <div className="flex items-end gap-2 mt-2">
                         <label className="flex-1">
-                          <span className="block text-[10px] font-semibold text-gray-500">Bei ya kuuza (TSh)</span>
+                          <span className="block text-[10px] font-semibold text-gray-500">{tx('Bei ya kuuza (TSh)')}</span>
                           <input
                             type="number"
                             inputMode="decimal"
@@ -175,7 +177,7 @@ export const CatalogPickerModal: React.FC<CatalogPickerModalProps> = ({
                 onClick={close}
                 className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs transition-colors"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 type="button"
@@ -190,7 +192,7 @@ export const CatalogPickerModal: React.FC<CatalogPickerModalProps> = ({
           </>
         ) : (
           <p className="text-[11px] text-gray-500 rounded-xl bg-gray-50 border border-gray-100 p-3">
-            Chagua aina ya biashara juu ili kuona bidhaa zinazopatikana. Bei na idadi zinaweza kubadilishwa kabla ya kuhifadhi.
+            {tx('Chagua aina ya biashara juu ili kuona bidhaa zinazopatikana. Bei na idadi zinaweza kubadilishwa kabla ya kuhifadhi.')}
           </p>
         )}
       </div>

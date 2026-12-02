@@ -42,7 +42,8 @@ export const CalendarScreen: React.FC = () => {
     cashRegister,
     addExpense,
     addOwnerDrawing,
-    closeDayRegister
+    closeDayRegister,
+    tx,
   } = useShop();
 
   const { showToast } = useToast();
@@ -160,7 +161,7 @@ export const CalendarScreen: React.FC = () => {
   const handleConfirmVoid = () => {
     if (!voidModalSale) return;
     if (!voidReason.trim()) {
-      showToast('Tafadhali andika sababu ya kufuta mauzo haya.', 'warning');
+      showToast(tx('Tafadhali andika sababu ya kufuta mauzo haya.'), 'warning');
       return;
     }
     voidSale(voidModalSale.id, voidReason.trim());
@@ -173,7 +174,7 @@ export const CalendarScreen: React.FC = () => {
     e.preventDefault();
     const amt = parseFloat(expenseAmount);
     if (!expenseSpentOn.trim() || isNaN(amt) || amt <= 0) {
-      showToast('Weka maelezo na kiasi sahihi cha matumizi', 'error');
+      showToast(tx('Weka maelezo na kiasi sahihi cha matumizi'), 'error');
       return;
     }
     addExpense(expenseSpentOn.trim(), expenseCategory, amt, expenseNote.trim());
@@ -189,7 +190,7 @@ export const CalendarScreen: React.FC = () => {
     if (drawingType === 'product') {
       const qtyNum = parseFloat(drawingQty);
       if (!drawingProductId || isNaN(qtyNum) || qtyNum <= 0) {
-        showToast('Chagua bidhaa na idadi iliyochukuliwa', 'error');
+        showToast(tx('Chagua bidhaa na idadi iliyochukuliwa'), 'error');
         return;
       }
       addOwnerDrawing({
@@ -198,11 +199,11 @@ export const CalendarScreen: React.FC = () => {
         qty: qtyNum,
         note: drawingNote.trim() || 'Matumizi ya nyumbani',
       });
-      showToast('Bidhaa ya matumizi ya nyumbani imerekodiwa kwa bei ya jumla (at cost)', 'success');
+      showToast(tx('Bidhaa ya matumizi ya nyumbani imerekodiwa kwa bei ya jumla (at cost)'), 'success');
     } else {
       const cashAmt = parseFloat(drawingCashAmount);
       if (isNaN(cashAmt) || cashAmt <= 0) {
-        showToast('Weka kiasi sahihi cha pesa taslimu zilizochukuliwa', 'error');
+        showToast(tx('Weka kiasi sahihi cha pesa taslimu zilizochukuliwa'), 'error');
         return;
       }
       addOwnerDrawing({
@@ -223,13 +224,13 @@ export const CalendarScreen: React.FC = () => {
     e.preventDefault();
     const count = parseFloat(actualCashCounted);
     if (isNaN(count) || count < 0) {
-      showToast('Weka kiasi cha pesa zilizopo kwenye droo', 'error');
+      showToast(tx('Weka kiasi cha pesa zilizopo kwenye droo'), 'error');
       return;
     }
     closeDayRegister(count, reconcileNotes.trim());
     const diff = count - cashRegister.expected_closing;
     if (diff === 0) {
-      showToast('Droo imefungwa: Pesa ziko sahihi kabisa (Hakuna upungufu)', 'success');
+      showToast(tx('Droo imefungwa: Pesa ziko sahihi kabisa (Hakuna upungufu)'), 'success');
     } else if (diff < 0) {
       showToast(`Droo imefungwa: Upungufu wa TSh ${Math.abs(diff).toLocaleString()}`, 'warning');
     } else {
@@ -258,7 +259,7 @@ export const CalendarScreen: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-sm sm:text-base tracking-wide uppercase">
-                  Tahadhari ya Kuishiwa Mzigo Dukani!
+                  {tx('Tahadhari ya Kuishiwa Mzigo Dukani!')}
                 </span>
                 <span className="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full">
                   {lowStockProducts.length} Bidhaa
@@ -271,11 +272,11 @@ export const CalendarScreen: React.FC = () => {
             </div>
           </div>
           <button
-            onClick={() => showToast('Nenda sehemu ya Stoo au Ununuzi wa Mzigo kurekodi mzigo mpya', 'info')}
+            onClick={() => showToast(tx('Nenda sehemu ya Stoo au Ununuzi wa Mzigo kurekodi mzigo mpya'), 'info')}
             className="flex items-center gap-1.5 px-4 py-2 bg-white text-red-700 hover:bg-emerald-50 font-extrabold text-xs rounded-2xl shadow-sm transition-all btn-press whitespace-nowrap"
           >
             <Package className="w-4 h-4" />
-            <span>Agiza Mzigo Sasa</span>
+            <span>{tx('Agiza Mzigo Sasa')}</span>
           </button>
         </div>
       )}
@@ -285,11 +286,11 @@ export const CalendarScreen: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-gray-100">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-100/60 px-2.5 py-0.5 rounded-full">
-              Hali ya Fedha ya Leo · Live Snapshot
+              {tx('Hali ya Fedha ya Leo · Live Snapshot')}
             </span>
             <h2 className="text-base sm:text-lg font-extrabold text-gray-900 mt-1 flex items-center gap-2">
               <DollarSign className="w-5 h-5 text-emerald-600" />
-              <span>Mapato, Pesa Mkononi & Faida Halisi ya Leo</span>
+              <span>{tx('Mapato, Pesa Mkononi & Faida Halisi ya Leo')}</span>
             </h2>
           </div>
           <div className="text-xs font-semibold text-gray-400">
@@ -301,28 +302,28 @@ export const CalendarScreen: React.FC = () => {
           {/* Card 1: Today's Sales Revenue */}
           <div className="bg-gradient-to-br from-gray-50 to-gray-100/60 border border-gray-200 p-3.5 rounded-2xl card-lift">
             <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide block">
-              Mauzo ya Leo (Revenue)
+              {tx('Mauzo ya Leo (Revenue)')}
             </span>
             <div className="text-xl sm:text-2xl font-black text-gray-900 font-mono mt-1">
               {formatTsh(todayRevenue)}
             </div>
             <div className="text-[11px] text-gray-500 mt-1 flex items-center gap-1 font-medium">
               <ShoppingBag className="w-3 h-3" />
-              <span>{todaySales.length} Risiti zilizouzwa leo</span>
+              <span>{todaySales.length} {tx('Risiti zilizouzwa leo')}</span>
             </div>
           </div>
 
           {/* Card 2: Actual Cash in Hand */}
           <div className="bg-gradient-to-br from-gray-50 to-gray-100/60 border border-gray-200 p-3.5 rounded-2xl card-lift">
             <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide block">
-              Pesa Taslimu Drooni (Cash in Hand)
+              {tx('Pesa Taslimu Drooni (Cash in Hand)')}
             </span>
             <div className="text-xl sm:text-2xl font-black text-gray-900 font-mono mt-1">
               {formatTsh(actualCashInHand)}
             </div>
             <div className="text-[11px] text-gray-500 mt-1 flex items-center gap-1 font-medium">
               <Coins className="w-3 h-3" />
-              <span>Droo ya fedha iliyo wazi</span>
+              <span>{tx('Droo ya fedha iliyo wazi')}</span>
             </div>
           </div>
 
@@ -330,7 +331,7 @@ export const CalendarScreen: React.FC = () => {
           <div className="bg-gradient-to-br from-emerald-50 to-emerald-50/60 border border-emerald-200/80 p-3.5 rounded-2xl card-lift">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wide block">
-                Faida ya Mauzo (Gross)
+                {tx('Faida ya Mauzo (Gross)')}
               </span>
               <span className="text-[10px] font-extrabold bg-emerald-600 text-white px-1.5 py-0.2 rounded-full">
                 {todayGrossMargin.toFixed(1)}%
@@ -341,20 +342,20 @@ export const CalendarScreen: React.FC = () => {
             </div>
             <div className="text-[11px] text-emerald-700/80 mt-1 flex items-center gap-1 font-medium">
               <Percent className="w-3 h-3" />
-              <span>Iliyohesabiwa kutoka bei ya ununuzi</span>
+              <span>{tx('Iliyohesabiwa kutoka bei ya ununuzi')}</span>
             </div>
           </div>
 
           {/* Card 4: Net Profit after Expenses & Drawings */}
           <div className="bg-gradient-to-br from-emerald-50 to-emerald-50/60 border border-emerald-200/80 p-3.5 rounded-2xl card-lift">
             <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wide block">
-              Faida Halisi (Net Profit)
+              {tx('Faida Halisi (Net Profit)')}
             </span>
             <div className={`text-xl sm:text-2xl font-black font-mono mt-1 ${todayNetProfit >= 0 ? 'text-emerald-950' : 'text-red-600'}`}>
               {formatTsh(todayNetProfit)}
             </div>
             <div className="text-[10px] text-emerald-700/80 mt-1 flex items-center justify-between">
-              <span>Matumizi: -{formatTsh(todayExpensesTotal)}</span>
+              <span>{tx('Matumizi:')} -{formatTsh(todayExpensesTotal)}</span>
               <span>Binafsi: -{formatTsh(todayDrawingsTotal)}</span>
             </div>
           </div>
@@ -368,13 +369,13 @@ export const CalendarScreen: React.FC = () => {
             </div>
             <div>
               <div className="text-xs font-bold text-amber-950 flex items-center gap-2">
-                <span>Matumizi Binafsi ya Nyumbani (Owner Drawings)</span>
+                <span>{tx('Matumizi Binafsi ya Nyumbani (Owner Drawings)')}</span>
                 <span className="text-[10px] font-extrabold bg-amber-200 text-amber-900 px-2 py-0.2 rounded-full">
                   Valued at Cost (TSh {formatTsh(todayDrawingsTotal)})
                 </span>
               </div>
               <p className="text-[11px] text-amber-800/80 mt-0.5">
-                Vitu au pesa zilizotolewa dukani kwa matumizi ya nyumbani vinahesabiwa kwa bei ya jumla ya ununuzi ili faida ya biashara isipotee.
+                {tx('Vitu au pesa zilizotolewa dukani kwa matumizi ya nyumbani vinahesabiwa kwa bei ya jumla ya ununuzi ili faida ya biashara isipotee.')}
               </p>
             </div>
           </div>
@@ -382,7 +383,7 @@ export const CalendarScreen: React.FC = () => {
             onClick={() => setShowDrawingModal(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-all btn-press whitespace-nowrap"
           >
-            <span>+ Weka Matumizi Binafsi</span>
+            <span>{tx('+ Weka Matumizi Binafsi')}</span>
           </button>
         </div>
       </div>
@@ -402,8 +403,8 @@ export const CalendarScreen: React.FC = () => {
               <ArrowDownRight className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xs font-bold text-gray-900">+ Matumizi ya Duka</div>
-              <div className="text-[10px] text-gray-400">Umeme, chakula, usafiri</div>
+              <div className="text-xs font-bold text-gray-900">{tx('+ Matumizi ya Duka')}</div>
+              <div className="text-[10px] text-gray-400">{tx('Umeme, chakula, usafiri')}</div>
             </div>
           </button>
 
@@ -416,8 +417,8 @@ export const CalendarScreen: React.FC = () => {
               <Wallet className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xs font-bold text-gray-900">+ Matumizi Binafsi</div>
-              <div className="text-[10px] text-gray-400">Bidhaa / Pesa ya nyumbani</div>
+              <div className="text-xs font-bold text-gray-900">{tx('+ Matumizi Binafsi')}</div>
+              <div className="text-[10px] text-gray-400">{tx('Bidhaa / Pesa ya nyumbani')}</div>
             </div>
           </button>
 
@@ -430,8 +431,8 @@ export const CalendarScreen: React.FC = () => {
               <Lock className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xs font-bold text-gray-900">Funga Droo ya Siku</div>
-              <div className="text-[10px] text-gray-400">Reconcile cash closing</div>
+              <div className="text-xs font-bold text-gray-900">{tx('Funga Droo ya Siku')}</div>
+              <div className="text-[10px] text-gray-400">{tx('Reconcile cash closing')}</div>
             </div>
           </button>
 
@@ -446,7 +447,7 @@ export const CalendarScreen: React.FC = () => {
             <span>{t.salesCalendar}</span>
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Bofya tarehe yoyote kutazama miamala yote na faida iliyopatikana siku hiyo.
+            {tx('Bofya tarehe yoyote kutazama miamala yote na faida iliyopatikana siku hiyo.')}
           </p>
         </div>
 
@@ -456,7 +457,7 @@ export const CalendarScreen: React.FC = () => {
             <button
               onClick={handlePrevMonth}
               className="p-1.5 rounded-xl hover:bg-white text-gray-700 transition-colors btn-press"
-              aria-label="Previous month"
+              aria-label={tx('Previous month')}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -466,7 +467,7 @@ export const CalendarScreen: React.FC = () => {
             <button
               onClick={handleNextMonth}
               className="p-1.5 rounded-xl hover:bg-white text-gray-700 transition-colors btn-press"
-              aria-label="Next month"
+              aria-label={tx('Next month')}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -478,29 +479,29 @@ export const CalendarScreen: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-gray-900 text-white p-4 rounded-3xl shadow-sm card-lift">
           <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
-            Jumla ya Mauzo ya Mwezi ({monthNames[month]})
+            {tx('Jumla ya Mauzo ya Mwezi')} ({monthNames[month]})
           </span>
           <div className="text-2xl font-black mt-1 font-mono">{formatTsh(monthlyTotalRevenue)}</div>
           <span className="text-[11px] text-gray-400 mt-1 block">
-            Kutokana na risiti {monthSales.length} zilizouzwa mwezi huu
+            {tx('Kutokana na risiti')} {monthSales.length} {tx('zilizouzwa mwezi huu')}
           </span>
         </div>
 
         {currentRole === 'admin' && (
           <div className={`bg-gradient-to-br text-white p-4 rounded-3xl shadow-sm card-lift ${monthlyTotalProfit >= 0 ? 'from-emerald-600 to-emerald-700' : 'from-red-600 to-red-700'}`}>
             <span className="text-xs font-semibold text-white/75 uppercase tracking-wider block">
-              Faida ya Mauzo (Monthly Gross Profit)
+              {tx('Faida ya Mauzo (Monthly Gross Profit)')}
             </span>
             <div className="text-2xl font-black mt-1 font-mono">{formatTsh(monthlyTotalProfit)}</div>
             <span className="text-[11px] text-white/75 mt-1 block">
-              Margin: {monthlyTotalRevenue > 0 ? ((monthlyTotalProfit / monthlyTotalRevenue) * 100).toFixed(1) : 0}% kabla ya kutoa matumizi
+              {tx('Margin:')} {monthlyTotalRevenue > 0 ? ((monthlyTotalProfit / monthlyTotalRevenue) * 100).toFixed(1) : 0}% {tx('kabla ya kutoa matumizi')}
             </span>
           </div>
         )}
 
         <div className="bg-white p-4 rounded-3xl border border-emerald-100 shadow-xs card-lift">
           <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider block">
-            Wastani wa Mauzo kwa Siku
+            {tx('Wastani wa Mauzo kwa Siku')}
           </span>
           <div className="text-2xl font-black text-gray-900 mt-1 font-mono">
             {formatTsh(daysInMonth > 0 ? Math.round(monthlyTotalRevenue / daysInMonth) : 0)}
@@ -519,7 +520,7 @@ export const CalendarScreen: React.FC = () => {
           
           {/* Legend Strip */}
           <div className="flex items-center justify-between pb-3 mb-2 border-b border-gray-100 text-[10px] text-gray-500">
-            <span className="font-bold uppercase tracking-wider">Muongozo wa Rangi:</span>
+            <span className="font-bold uppercase tracking-wider">{tx('Muongozo wa Rangi:')}</span>
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1 font-bold text-emerald-800">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
@@ -538,13 +539,13 @@ export const CalendarScreen: React.FC = () => {
 
           {/* Weekday headers */}
           <div className="grid grid-cols-7 gap-1 text-center text-xs font-bold text-gray-400 mb-2">
-            <span>Jpili</span>
-            <span>Jtatu</span>
-            <span>Jnne</span>
-            <span>Jtano</span>
-            <span>Alh</span>
-            <span>Ijumaa</span>
-            <span>Jmosi</span>
+            <span>{tx('Jpili')}</span>
+            <span>{tx('Jtatu')}</span>
+            <span>{tx('Jnne')}</span>
+            <span>{tx('Jtano')}</span>
+            <span>{tx('Alh')}</span>
+            <span>{tx('Ijumaa')}</span>
+            <span>{tx('Jmosi')}</span>
           </div>
 
           {/* Days Grid */}
@@ -635,7 +636,7 @@ export const CalendarScreen: React.FC = () => {
           <div className="pb-3 border-b border-gray-100 flex items-center justify-between">
             <div>
               <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block">
-                Orodha ya Mauzo ya Tarehe
+                {tx('Orodha ya Mauzo ya Tarehe')}
               </span>
               <h3 className="font-extrabold text-base text-gray-900">
                 {new Date(selectedDayStr + 'T00:00:00').toLocaleDateString('sw-TZ', {
@@ -648,7 +649,7 @@ export const CalendarScreen: React.FC = () => {
             </div>
             {activeDayData && (
               <div className="text-right">
-                <span className="text-xs text-gray-400 block">Jumla ya Siku:</span>
+                <span className="text-xs text-gray-400 block">{tx('Jumla ya Siku:')}</span>
                 <span className="font-mono font-extrabold text-sm text-emerald-600">
                   {formatTsh(activeDayData.total)}
                 </span>
@@ -660,7 +661,7 @@ export const CalendarScreen: React.FC = () => {
           <div className="flex-1 overflow-y-auto py-3 space-y-3 max-h-[500px]">
             {activeDaySales.length === 0 ? (
               <div className="py-12 text-center text-gray-400 text-xs">
-                Hakuna mauzo yaliyofanyika tarehe hii.
+                {tx('Hakuna mauzo yaliyofanyika tarehe hii.')}
               </div>
             ) : (
               activeDaySales.map(sale => {
@@ -747,7 +748,7 @@ export const CalendarScreen: React.FC = () => {
                           className="text-[11px] text-red-600 hover:text-red-700 font-semibold flex items-center gap-1 hover:underline btn-press"
                         >
                           <Ban className="w-3 h-3" />
-                          <span>Futa Mauzo (Void)</span>
+                          <span>{tx('Futa Mauzo (Void)')}</span>
                         </button>
                       </div>
                     )}
@@ -765,7 +766,7 @@ export const CalendarScreen: React.FC = () => {
           <div className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-gray-100 animate-scale-in">
             <div className="flex items-center gap-2 text-red-600 mb-2">
               <AlertTriangle className="w-5 h-5" />
-              <h3 className="font-bold text-sm text-gray-900">Thibitisha Kufuta Mauzo</h3>
+              <h3 className="font-bold text-sm text-gray-900">{tx('Thibitisha Kufuta Mauzo')}</h3>
             </div>
 
             <p className="text-xs text-gray-600 mb-3">
@@ -779,7 +780,7 @@ export const CalendarScreen: React.FC = () => {
               <textarea
                 value={voidReason}
                 onChange={e => setVoidReason(e.target.value)}
-                placeholder="Mfano: Mteja amebadilisha mawazo / namba ya risiti ilirudiwa"
+                placeholder={tx('Mfano: Mteja amebadilisha mawazo / namba ya risiti ilirudiwa')}
                 rows={3}
                 className="w-full p-2.5 rounded-xl border border-gray-200 text-xs focus:border-red-500 focus:outline-hidden"
               />
@@ -793,13 +794,13 @@ export const CalendarScreen: React.FC = () => {
                 }}
                 className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
               >
-                Ghairi
+                {tx('Ghairi')}
               </button>
               <button
                 onClick={handleConfirmVoid}
                 className="px-4 py-2 text-xs font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl shadow-xs btn-press"
               >
-                Ndio, Futa Mauzo
+                {tx('Ndio, Futa Mauzo')}
               </button>
             </div>
           </div>
@@ -815,7 +816,7 @@ export const CalendarScreen: React.FC = () => {
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <ArrowDownRight className="w-4 h-4" />
                 </div>
-                <h3 className="font-extrabold text-sm text-gray-900">Rekodi Matumizi ya Duka</h3>
+                <h3 className="font-extrabold text-sm text-gray-900">{tx('Rekodi Matumizi ya Duka')}</h3>
               </div>
               <button onClick={() => setShowExpenseModal(false)} className="p-1 rounded-lg text-gray-400 hover:text-gray-600">
                 <X className="w-5 h-5" />
@@ -824,11 +825,11 @@ export const CalendarScreen: React.FC = () => {
 
             <form onSubmit={handleSaveExpense} className="space-y-3">
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Yalitumika kwa ajili ya nini?</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Yalitumika kwa ajili ya nini?')}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Mfano: LUKU ya dukani, Chakula cha mchana"
+                  placeholder={tx('Mfano: LUKU ya dukani, Chakula cha mchana')}
                   value={expenseSpentOn}
                   onChange={e => setExpenseSpentOn(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
@@ -837,41 +838,41 @@ export const CalendarScreen: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-gray-700 block mb-1">Kiasi (TSh)</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kiasi (TSh)')}</label>
                   <input
                     type="number"
                     required
                     min="100"
-                    placeholder="Kiasi cha fedha"
+                    placeholder={tx('Kiasi cha fedha')}
                     value={expenseAmount}
                     onChange={e => setExpenseAmount(e.target.value)}
                     className="w-full p-2.5 rounded-xl border border-gray-200 text-xs font-mono font-bold focus:border-emerald-500 focus:outline-hidden"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-gray-700 block mb-1">Aina ya Matumizi</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Aina ya Matumizi')}</label>
                   <select
                     value={expenseCategory}
                     onChange={e => setExpenseCategory(e.target.value as any)}
                     className="w-full p-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
                   >
-                    <option value="electricity_shop">LUKU / Umeme</option>
-                    <option value="transport">Usafiri / Boda</option>
-                    <option value="rent">Kodi ya Pango</option>
-                    <option value="wages">Mshahara / Posho</option>
-                    <option value="packaging">Vifungashio / Mifuko</option>
-                    <option value="maintenance">Ukarabati / Matengenezo</option>
-                    <option value="taxes_licenses">Leseni / Kodi za Serikali</option>
-                    <option value="other">Mengineyo</option>
+                    <option value="electricity_shop">{tx('LUKU / Umeme')}</option>
+                    <option value="transport">{tx('Usafiri / Boda')}</option>
+                    <option value="rent">{tx('Kodi ya Pango')}</option>
+                    <option value="wages">{tx('Mshahara / Posho')}</option>
+                    <option value="packaging">{tx('Vifungashio / Mifuko')}</option>
+                    <option value="maintenance">{tx('Ukarabati / Matengenezo')}</option>
+                    <option value="taxes_licenses">{tx('Leseni / Kodi za Serikali')}</option>
+                    <option value="other">{tx('Mengineyo')}</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo ya Ziada (Hiari)</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo ya Ziada (Hiari)')}</label>
                 <input
                   type="text"
-                  placeholder="Mfano: Risiti namba 0928"
+                  placeholder={tx('Mfano: Risiti namba 0928')}
                   value={expenseNote}
                   onChange={e => setExpenseNote(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
@@ -884,13 +885,13 @@ export const CalendarScreen: React.FC = () => {
                   onClick={() => setShowExpenseModal(false)}
                   className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
                 >
-                  Ghairi
+                  {tx('Ghairi')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs btn-press"
                 >
-                  Hifadhi Matumizi
+                  {tx('Hifadhi Matumizi')}
                 </button>
               </div>
             </form>
@@ -908,8 +909,8 @@ export const CalendarScreen: React.FC = () => {
                   <Wallet className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-sm text-gray-900">Rekodi Matumizi Binafsi ya Nyumbani</h3>
-                  <div className="text-[10px] text-gray-400">Valued at Cost to preserve operating margins</div>
+                  <h3 className="font-extrabold text-sm text-gray-900">{tx('Rekodi Matumizi Binafsi ya Nyumbani')}</h3>
+                  <div className="text-[10px] text-gray-400">{tx('Valued at Cost to preserve operating margins')}</div>
                 </div>
               </div>
               <button onClick={() => setShowDrawingModal(false)} className="p-1 rounded-lg text-gray-400 hover:text-gray-600">
@@ -927,7 +928,7 @@ export const CalendarScreen: React.FC = () => {
                     drawingType === 'product' ? 'bg-white text-emerald-600 shadow-xs' : 'text-gray-600'
                   }`}
                 >
-                  Bidhaa ya Duka (Product)
+                  {tx('Bidhaa ya Duka (Product)')}
                 </button>
                 <button
                   type="button"
@@ -936,21 +937,21 @@ export const CalendarScreen: React.FC = () => {
                     drawingType === 'cash' ? 'bg-white text-emerald-600 shadow-xs' : 'text-gray-600'
                   }`}
                 >
-                  Pesa Taslimu (Cash)
+                  {tx('Pesa Taslimu (Cash)')}
                 </button>
               </div>
 
               {drawingType === 'product' ? (
                 <>
                   <div>
-                    <label className="text-xs font-bold text-gray-700 block mb-1">Chagua Bidhaa</label>
+                    <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Chagua Bidhaa')}</label>
                     <select
                       required
                       value={drawingProductId}
                       onChange={e => setDrawingProductId(e.target.value)}
                       className="w-full p-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
                     >
-                      <option value="">-- Chagua bidhaa iliyochukuliwa --</option>
+                      <option value="">{tx('-- Chagua bidhaa iliyochukuliwa --')}</option>
                       {products.map(p => (
                         <option key={p.id} value={p.id}>
                           {p.name} (Bei ya mzigo: TSh {p.avg_cost.toLocaleString()} / {p.base_unit})
@@ -959,13 +960,13 @@ export const CalendarScreen: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-gray-700 block mb-1">Idadi / Kiasi Kilichochukuliwa</label>
+                    <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Idadi / Kiasi Kilichochukuliwa')}</label>
                     <input
                       type="number"
                       step="any"
                       required
                       min="0.05"
-                      placeholder="Mfano: 1 au 2.5"
+                      placeholder={tx('Mfano: 1 au 2.5')}
                       value={drawingQty}
                       onChange={e => setDrawingQty(e.target.value)}
                       className="w-full p-2.5 rounded-xl border border-gray-200 text-xs font-mono font-bold focus:border-emerald-500 focus:outline-hidden"
@@ -974,12 +975,12 @@ export const CalendarScreen: React.FC = () => {
                 </>
               ) : (
                 <div>
-                  <label className="text-xs font-bold text-gray-700 block mb-1">Kiasi cha Pesa Taslimu (TSh)</label>
+                  <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Kiasi cha Pesa Taslimu (TSh)')}</label>
                   <input
                     type="number"
                     required
                     min="500"
-                    placeholder="Mfano: 20000"
+                    placeholder={tx('Mfano: 20000')}
                     value={drawingCashAmount}
                     onChange={e => setDrawingCashAmount(e.target.value)}
                     className="w-full p-2.5 rounded-xl border border-gray-200 text-xs font-mono font-bold focus:border-emerald-500 focus:outline-hidden"
@@ -988,10 +989,10 @@ export const CalendarScreen: React.FC = () => {
               )}
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo')}</label>
                 <input
                   type="text"
-                  placeholder="Mfano: Unga na Mafuta ya kupikia nyumbani"
+                  placeholder={tx('Mfano: Unga na Mafuta ya kupikia nyumbani')}
                   value={drawingNote}
                   onChange={e => setDrawingNote(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
@@ -1004,13 +1005,13 @@ export const CalendarScreen: React.FC = () => {
                   onClick={() => setShowDrawingModal(false)}
                   className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
                 >
-                  Ghairi
+                  {tx('Ghairi')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white rounded-xl shadow-xs btn-press"
                 >
-                  Hifadhi Matumizi Binafsi
+                  {tx('Hifadhi Matumizi Binafsi')}
                 </button>
               </div>
             </form>
@@ -1027,7 +1028,7 @@ export const CalendarScreen: React.FC = () => {
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <Lock className="w-4 h-4" />
                 </div>
-                <h3 className="font-extrabold text-sm text-gray-900">Hesabu & Funga Droo ya Siku</h3>
+                <h3 className="font-extrabold text-sm text-gray-900">{tx('Hesabu & Funga Droo ya Siku')}</h3>
               </div>
               <button onClick={() => setShowReconcileModal(false)} className="p-1 rounded-lg text-gray-400 hover:text-gray-600">
                 <X className="w-5 h-5" />
@@ -1036,7 +1037,7 @@ export const CalendarScreen: React.FC = () => {
 
             <form onSubmit={handleConfirmReconcile} className="space-y-3">
               <div className="bg-emerald-50/70 p-3 rounded-2xl border border-emerald-100">
-                <div className="text-[11px] text-emerald-800 font-semibold">Pesa Zinazotarajiwa Drooni (Expected):</div>
+                <div className="text-[11px] text-emerald-800 font-semibold">{tx('Pesa Zinazotarajiwa Drooni (Expected):')}</div>
                 <div className="text-xl font-black font-mono text-emerald-950 mt-0.5">
                   {formatTsh(cashRegister.expected_closing)}
                 </div>
@@ -1047,12 +1048,12 @@ export const CalendarScreen: React.FC = () => {
 
               <div>
                 <label className="text-xs font-bold text-gray-700 block mb-1">
-                  Pesa Halisi Ulizozihesabu Drooni (Actual Cash Counted)
+                  {tx('Pesa Halisi Ulizozihesabu Drooni (Actual Cash Counted)')}
                 </label>
                 <input
                   type="number"
                   required
-                  placeholder="Kiasi halisi ulichokihesabu"
+                  placeholder={tx('Kiasi halisi ulichokihesabu')}
                   value={actualCashCounted}
                   onChange={e => setActualCashCounted(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-gray-200 text-sm font-mono font-bold focus:border-emerald-500 focus:outline-hidden"
@@ -1067,7 +1068,7 @@ export const CalendarScreen: React.FC = () => {
                     ? 'bg-red-50 text-red-800 border border-red-200'
                     : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                 }`}>
-                  <span>Tofauti (Variance):</span>
+                  <span>{tx('Tofauti (Variance):')}</span>
                   <span className="font-mono">
                     {parseFloat(actualCashCounted) - cashRegister.expected_closing === 0
                       ? 'TSh 0 (Sahihi Kabisa ✓)'
@@ -1077,10 +1078,10 @@ export const CalendarScreen: React.FC = () => {
               )}
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo ya Kufunga Droo</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo ya Kufunga Droo')}</label>
                 <input
                   type="text"
-                  placeholder="Mfano: Mteja alirudisha chenji baadaye"
+                  placeholder={tx('Mfano: Mteja alirudisha chenji baadaye')}
                   value={reconcileNotes}
                   onChange={e => setReconcileNotes(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
@@ -1093,13 +1094,13 @@ export const CalendarScreen: React.FC = () => {
                   onClick={() => setShowReconcileModal(false)}
                   className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
                 >
-                  Ghairi
+                  {tx('Ghairi')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs btn-press"
                 >
-                  Thibitisha Kufunga Droo
+                  {tx('Thibitisha Kufunga Droo')}
                 </button>
               </div>
             </form>

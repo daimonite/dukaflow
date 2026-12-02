@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { Modal } from './Modal';
 import { formatTsh } from '../utils/translations';
+import { AUDIT_ACTION_LABELS } from '../utils/uiText';
 import { AuditSeverity, AuditLogEntry } from '../types';
 
 export const AdminAuditScreen: React.FC = () => {
@@ -37,7 +38,9 @@ export const AdminAuditScreen: React.FC = () => {
     resetToDefaultData,
     settings,
     updateSettings,
-    clearDemoTransactions
+    clearDemoTransactions,
+    tx,
+    tt,
   } = useShop();
 
   const [severityFilter, setSeverityFilter] = useState<'all' | AuditSeverity>('all');
@@ -76,20 +79,32 @@ export const AdminAuditScreen: React.FC = () => {
 
   const handleClearDemoData = () => {
     const confirmed = window.confirm(
-      '⚠️ UNATHIBITISHA KUANZA UPYA?\n\n' +
-      'Kitendo hiki kitafuta:\n' +
-      '• Mauzo yote ya majaribio (Sales)\n' +
-      '• Madeni yote ya wateja na wasambazaji (Debts)\n' +
-      '• Manunuzi ya bidhaa (Purchases)\n' +
-      '• Matumizi ya duka (Expenses)\n' +
-      '• Vipindi vya umeme na malipo (Power Billing)\n' +
-      '• Historia ya droo ya pesa\n\n' +
-      '✅ ORODHA YA BIDHAA (Product Catalog) na MIPANGILIO YA DUKA VITABAKI SALAMA bila kufutika.\n\n' +
-      'Bonyeza OK kuanza upya.'
+      tt(
+        '⚠️ UNATHIBITISHA KUANZA UPYA?\n\n' +
+          'Kitendo hiki kitafuta:\n' +
+          '• Mauzo yote ya majaribio (Sales)\n' +
+          '• Madeni yote ya wateja na wasambazaji (Debts)\n' +
+          '• Manunuzi ya bidhaa (Purchases)\n' +
+          '• Matumizi ya duka (Expenses)\n' +
+          '• Vipindi vya umeme na malipo (Power Billing)\n' +
+          '• Historia ya droo ya pesa\n\n' +
+          '✅ ORODHA YA BIDHAA (Product Catalog) na MIPANGILIO YA DUKA VITABAKI SALAMA bila kufutika.\n\n' +
+          'Bonyeza OK kuanza upya.',
+        '⚠️ CONFIRM STARTING OVER?\n\n' +
+          'This will delete:\n' +
+          '• All demo sales\n' +
+          '• All customer and supplier debts\n' +
+          '• Stock purchases\n' +
+          '• Shop expenses\n' +
+          '• Power billing periods and payments\n' +
+          '• Cash drawer history\n\n' +
+          '✅ YOUR PRODUCT CATALOG AND SHOP SETTINGS STAY SAFE and will not be deleted.\n\n' +
+          'Press OK to start over.'
+      )
     );
     if (confirmed) {
       clearDemoTransactions();
-      alert('✅ Mfumo umesafishwa kikamilifu! Orodha ya bidhaa na mipangilio vimehifadhiwa, uko tayari kurekodi biashara halisi.');
+      alert(tx('✅ Mfumo umesafishwa kikamilifu! Orodha ya bidhaa na mipangilio vimehifadhiwa, uko tayari kurekodi biashara halisi.'));
     }
   };
 
@@ -122,7 +137,7 @@ export const AdminAuditScreen: React.FC = () => {
     e.preventDefault();
     const actual = parseFloat(actualCashInput);
     if (isNaN(actual) || actual < 0) {
-      alert('Tafadhali weka kiasi halisi cha pesa ulichohesabu.');
+      alert(tx('Tafadhali weka kiasi halisi cha pesa ulichohesabu.'));
       return;
     }
     closeDayRegister(actual, registerNotes.trim() || undefined);
@@ -135,7 +150,7 @@ export const AdminAuditScreen: React.FC = () => {
     e.preventDefault();
     const opening = parseFloat(openingCashInput);
     if (isNaN(opening) || opening < 0) {
-      alert('Tafadhali weka float sahihi ya asubuhi.');
+      alert(tx('Tafadhali weka float sahihi ya asubuhi.'));
       return;
     }
     openNewDayRegister(opening, openingNotes.trim() || undefined);
@@ -150,10 +165,10 @@ export const AdminAuditScreen: React.FC = () => {
         <div>
           <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">
             <Shield className="w-5 h-5 text-emerald-600" />
-            <span>Admin & Kumbukumbu za Mfumo (Audit Log)</span>
+            <span>{tx('Admin & Kumbukumbu za Mfumo (Audit Log)')}</span>
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
-            Fuatilia mabadiliko ya bei za bidhaa, mauzo yaliyofutwa (voids), na hesabu ya droo ya pesa ya kila siku.
+            {tx('Fuatilia mabadiliko ya bei za bidhaa, mauzo yaliyofutwa (voids), na hesabu ya droo ya pesa ya kila siku.')}
           </p>
         </div>
 
@@ -168,7 +183,7 @@ export const AdminAuditScreen: React.FC = () => {
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Coins className="w-4 h-4" />
-              <span>Funga Droo ya Pesa ya Siku (Reconcile)</span>
+              <span>{tx('Funga Droo ya Pesa ya Siku (Reconcile)')}</span>
             </button>
           ) : (
             <button
@@ -176,7 +191,7 @@ export const AdminAuditScreen: React.FC = () => {
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Coins className="w-4 h-4" />
-              <span>Fungua Droo Mpya ya Leo</span>
+              <span>{tx('Fungua Droo Mpya ya Leo')}</span>
             </button>
           )}
         </div>
@@ -189,17 +204,17 @@ export const AdminAuditScreen: React.FC = () => {
             <Store className="w-5 h-5 text-emerald-500" />
             <div>
               <h3 className="font-extrabold text-sm text-gray-900">
-                Mipangilio ya Duka & PIN ya Usalama
+                {tx('Mipangilio ya Duka & PIN ya Usalama')}
               </h3>
               <p className="text-xs text-gray-400">
-                Badilisha jina la biashara yako, namba ya simu ya risiti, na nenosiri (PIN) la kuingia Admin.
+                {tx('Badilisha jina la biashara yako, namba ya simu ya risiti, na nenosiri (PIN) la kuingia Admin.')}
               </p>
             </div>
           </div>
           {settingsSaved && (
             <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full flex items-center gap-1 self-start sm:self-auto">
               <CheckCircle2 className="w-4 h-4" />
-              <span>Mipangilio imehifadhiwa!</span>
+              <span>{tx('Mipangilio imehifadhiwa!')}</span>
             </span>
           )}
         </div>
@@ -208,14 +223,14 @@ export const AdminAuditScreen: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="text-xs font-bold text-gray-700 block mb-1">
-                Jina la Duka / Biashara:
+                {tx('Jina la Duka / Biashara:')}
               </label>
               <input
                 type="text"
                 required
                 value={storeName}
                 onChange={e => setStoreName(e.target.value)}
-                placeholder="Mf. Neema Super Duka"
+                placeholder={tx('Mf. Neema Super Duka')}
                 className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
               />
             </div>
@@ -229,14 +244,14 @@ export const AdminAuditScreen: React.FC = () => {
                 required
                 value={storeLocation}
                 onChange={e => setStoreLocation(e.target.value)}
-                placeholder="Mf. Arusha au Kariakoo"
+                placeholder={tx('Mf. Arusha au Kariakoo')}
                 className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
               />
             </div>
 
             <div>
               <label className="text-xs font-bold text-gray-700 block mb-1">
-                Namba ya Simu ya Duka (Risiti):
+                {tx('Namba ya Simu ya Duka (Risiti):')}
               </label>
               <input
                 type="text"
@@ -281,13 +296,13 @@ export const AdminAuditScreen: React.FC = () => {
 
           <div>
             <label className="text-xs font-bold text-gray-700 block mb-1">
-              Ujumbe wa Chini ya Risiti (Receipt Footer):
+              {tx('Ujumbe wa Chini ya Risiti (Receipt Footer):')}
             </label>
             <input
               type="text"
               value={receiptFooter}
               onChange={e => setReceiptFooter(e.target.value)}
-              placeholder="Asante kwa kufanya biashara nasi! Karibu tena."
+              placeholder={tx('Asante kwa kufanya biashara nasi! Karibu tena.')}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-medium focus:border-emerald-500 focus:outline-hidden"
             />
           </div>
@@ -298,7 +313,7 @@ export const AdminAuditScreen: React.FC = () => {
               className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
             >
               <Save className="w-4 h-4" />
-              <span>Hifadhi Mipangilio ya Duka</span>
+              <span>{tx('Hifadhi Mipangilio ya Duka')}</span>
             </button>
           </div>
         </form>
@@ -310,7 +325,7 @@ export const AdminAuditScreen: React.FC = () => {
           <div className="flex items-center gap-2">
             <Coins className="w-5 h-5 text-amber-600" />
             <h3 className="font-extrabold text-sm text-gray-900">
-              Ulinganifu wa Pesa ya Droo (Cash Drawer Reconciliation)
+              {tx('Ulinganifu wa Pesa ya Droo (Cash Drawer Reconciliation)')}
             </h3>
           </div>
           <span
@@ -320,34 +335,34 @@ export const AdminAuditScreen: React.FC = () => {
                 : 'bg-gray-100 text-gray-700'
             }`}
           >
-            {cashRegister.status === 'open' ? 'Droo Imefunguliwa' : 'Droo Imefungwa'}
+            {cashRegister.status === 'open' ? tx('Droo Imefunguliwa') : tx('Droo Imefungwa')}
           </span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div className="p-3 bg-gray-50 rounded-2xl border border-gray-100">
-            <span className="text-gray-400 block">Pesa ya Kuanzia (Float):</span>
+            <span className="text-gray-400 block">{tx('Pesa ya Kuanzia (Float):')}</span>
             <span className="font-mono font-bold text-sm text-gray-800">
               {formatTsh(cashRegister.opening_cash)}
             </span>
           </div>
 
           <div className="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-100">
-            <span className="text-emerald-700 block">Mauzo ya Cash Leo:</span>
+            <span className="text-emerald-700 block">{tx('Mauzo ya Cash Leo:')}</span>
             <span className="font-mono font-bold text-sm text-emerald-900">
               +{formatTsh(cashRegister.cash_sales)}
             </span>
           </div>
 
           <div className="p-3 bg-red-50/60 rounded-2xl border border-red-100">
-            <span className="text-red-700 block">Matumizi ya Cash Leo:</span>
+            <span className="text-red-700 block">{tx('Matumizi ya Cash Leo:')}</span>
             <span className="font-mono font-bold text-sm text-red-900">
               -{formatTsh(cashRegister.cash_expenses)}
             </span>
           </div>
 
           <div className="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-100">
-            <span className="text-emerald-700 block font-bold">Pesa Inayotarajiwa Drooni:</span>
+            <span className="text-emerald-700 block font-bold">{tx('Pesa Inayotarajiwa Drooni:')}</span>
             <span className="font-mono font-extrabold text-base text-emerald-950">
               {formatTsh(cashRegister.expected_closing)}
             </span>
@@ -360,8 +375,8 @@ export const AdminAuditScreen: React.FC = () => {
               ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
               : 'bg-red-50 text-red-900 border-red-200'
           }`}>
-            <span>Pesa Halisi Iliyohesabiwa: <strong className="font-mono">{formatTsh(cashRegister.actual_closing)}</strong></span>
-            <span>Tofauti ya Droo: <strong className="font-mono">{cashRegister.difference! >= 0 ? `+${cashRegister.difference}` : cashRegister.difference} TSh</strong></span>
+            <span>{tx('Pesa Halisi Iliyohesabiwa:')} <strong className="font-mono">{formatTsh(cashRegister.actual_closing)}</strong></span>
+            <span>{tx('Tofauti ya Droo:')} <strong className="font-mono">{cashRegister.difference! >= 0 ? `+${cashRegister.difference}` : cashRegister.difference} TSh</strong></span>
           </div>
         )}
       </div>
@@ -372,10 +387,10 @@ export const AdminAuditScreen: React.FC = () => {
           <div>
             <h3 className="font-extrabold text-sm text-gray-900 flex items-center gap-1.5">
               <History className="w-4 h-4 text-emerald-600" />
-              <span>Kumbukumbu ya Vitendo na Mabadiliko (Audit Trail)</span>
+              <span>{tx('Kumbukumbu ya Vitendo na Mabadiliko (Audit Trail)')}</span>
             </h3>
             <p className="text-xs text-gray-400">
-              Kila badiliko la bei au kufuta mauzo linaandikwa na kutolewa arifa mara moja.
+              {tx('Kila badiliko la bei au kufuta mauzo linaandikwa na kutolewa arifa mara moja.')}
             </p>
           </div>
 
@@ -427,7 +442,7 @@ export const AdminAuditScreen: React.FC = () => {
                         isAlert ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'
                       }`}
                     >
-                      {log.action}
+                      {AUDIT_ACTION_LABELS[log.action] ? tt(AUDIT_ACTION_LABELS[log.action].sw, AUDIT_ACTION_LABELS[log.action].en) : log.action}
                     </span>
                     <span className="text-gray-900 font-extrabold">{log.table_name.toUpperCase()}</span>
                   </div>
@@ -444,13 +459,13 @@ export const AdminAuditScreen: React.FC = () => {
                 {/* Values diff */}
                 {log.old_value && log.new_value && (
                   <div className="mt-2 p-2 bg-white/80 rounded-xl border border-gray-100 text-[11px] font-mono flex items-center gap-4 text-gray-600">
-                    <div>Awali: <span className="text-gray-800 font-bold">{displayAuditValue(log.old_value)}</span></div>
-                    <div>→ Sasa: <span className="text-emerald-700 font-bold">{displayAuditValue(log.new_value)}</span></div>
+                    <div>{tx('Awali:')} <span className="text-gray-800 font-bold">{displayAuditValue(log.old_value)}</span></div>
+                    <div>{tx('→ Sasa:')} <span className="text-emerald-700 font-bold">{displayAuditValue(log.new_value)}</span></div>
                   </div>
                 )}
 
                 <div className="text-[10px] text-gray-400 mt-2 flex items-center justify-between">
-                  <span>Mhusika: <strong className="text-gray-600">{log.user_name}</strong></span>
+                  <span>{tx('Mhusika:')} <strong className="text-gray-600">{log.user_name}</strong></span>
                   <span>ID: {log.id}</span>
                 </div>
               </div>
@@ -464,10 +479,10 @@ export const AdminAuditScreen: React.FC = () => {
         <div>
           <h4 className="font-extrabold text-sm text-gray-900 flex items-center gap-2">
             <RotateCcw className="w-4 h-4 text-emerald-500" />
-            <span>Usimamizi wa Data & Hifadhi (Data Management)</span>
+            <span>{tx('Usimamizi wa Data & Hifadhi (Data Management)')}</span>
           </h4>
           <p className="text-xs text-gray-400 mt-0.5">
-            Pakua nakala ya kumbukumbu zako, au safisha data za majaribio unapoanza kuuza rasmi dukani.
+            {tx('Pakua nakala ya kumbukumbu zako, au safisha data za majaribio unapoanza kuuza rasmi dukani.')}
           </p>
         </div>
 
@@ -480,10 +495,10 @@ export const AdminAuditScreen: React.FC = () => {
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
               <Download className="w-4 h-4 text-emerald-600" />
-              <span>Pakua nakala ya data</span>
+              <span>{tx('Pakua nakala ya data')}</span>
             </div>
             <p className="text-[11px] text-emerald-700 leading-tight">
-              Hifadhi faili la nakala (backup) kwenye simu au kompyuta yako.
+              {tx('Hifadhi faili la nakala (backup) kwenye simu au kompyuta yako.')}
             </p>
           </button>
 
@@ -495,10 +510,10 @@ export const AdminAuditScreen: React.FC = () => {
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-950">
               <Sparkles className="w-4 h-4 text-emerald-600" />
-              <span>Anza Upya (Bila Demo)</span>
+              <span>{tx('Anza Upya (Bila Demo)')}</span>
             </div>
             <p className="text-[11px] text-emerald-700 leading-tight">
-              Futa mauzo na madeni ya majaribio lakini <strong>bakiza bidhaa na bei zako</strong>.
+              {tx('Futa mauzo na madeni ya majaribio lakini')} <strong>{tx('bakiza bidhaa na bei zako')}</strong>.
             </p>
           </button>
 
@@ -506,7 +521,7 @@ export const AdminAuditScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              if (window.confirm('Una uhakika unataka kurudisha data zote za mfano? Mauzo yako yote yatafutwa na kubadilishwa na data za mfano.')) {
+              if (window.confirm(tx('Una uhakika unataka kurudisha data zote za mfano? Mauzo yako yote yatafutwa na kubadilishwa na data za mfano.'))) {
                 resetToDefaultData();
               }
             }}
@@ -514,10 +529,10 @@ export const AdminAuditScreen: React.FC = () => {
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-red-950">
               <Trash2 className="w-4 h-4 text-red-600" />
-              <span>Rejesha Data za Mfano</span>
+              <span>{tx('Rejesha Data za Mfano')}</span>
             </div>
             <p className="text-[11px] text-red-700 leading-tight">
-              Rudisha mfumo katika hali ya awali ya mafunzo na mifano.
+              {tx('Rudisha mfumo katika hali ya awali ya mafunzo na mifano.')}
             </p>
           </button>
         </div>
@@ -527,16 +542,16 @@ export const AdminAuditScreen: React.FC = () => {
       <Modal
         isOpen={showCloseRegisterModal}
         onClose={() => setShowCloseRegisterModal(false)}
-        title="Funga Droo ya Pesa ya Siku (End of Day)"
+        title={tx('Funga Droo ya Pesa ya Siku (End of Day)')}
         maxWidth="max-w-sm"
       >
         <p className="text-xs text-gray-500 mb-3">
-          Hesabu pesa taslimu zilizopo mkononi kwenye droo.
+          {tx('Hesabu pesa taslimu zilizopo mkononi kwenye droo.')}
         </p>
 
         <form onSubmit={handleCloseRegisterSubmit} className="space-y-3">
           <div className="p-2.5 bg-emerald-50 rounded-xl text-xs">
-            <span className="text-gray-500 block">Pesa Inayotarajiwa:</span>
+            <span className="text-gray-500 block">{tx('Pesa Inayotarajiwa:')}</span>
             <span className="font-mono font-black text-sm text-emerald-950">
               {formatTsh(cashRegister.expected_closing)}
             </span>
@@ -544,7 +559,7 @@ export const AdminAuditScreen: React.FC = () => {
 
           <div>
             <label className="text-xs font-bold text-gray-700 block mb-1">
-              Pesa Halisi Uliyohesabu Drooni (TSh):
+              {tx('Pesa Halisi Uliyohesabu Drooni (TSh):')}
             </label>
             <input
               type="number"
@@ -572,12 +587,12 @@ export const AdminAuditScreen: React.FC = () => {
           )}
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo (Hiari):</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo (Hiari):')}</label>
             <input
               type="text"
               value={registerNotes}
               onChange={e => setRegisterNotes(e.target.value)}
-              placeholder="Mf. Chenji ya 100 ilipungua asubuhi"
+              placeholder={tx('Mf. Chenji ya 100 ilipungua asubuhi')}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
             />
           </div>
@@ -588,13 +603,13 @@ export const AdminAuditScreen: React.FC = () => {
               onClick={() => setShowCloseRegisterModal(false)}
               className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
             >
-              Ghairi
+              {tx('Ghairi')}
             </button>
             <button
               type="submit"
               className="px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs"
             >
-              Funga Hesabu ya Droo
+              {tx('Funga Hesabu ya Droo')}
             </button>
           </div>
         </form>
@@ -604,11 +619,11 @@ export const AdminAuditScreen: React.FC = () => {
       <Modal
         isOpen={showOpenRegisterModal}
         onClose={() => setShowOpenRegisterModal(false)}
-        title="Fungua Droo Mpya ya Leo"
+        title={tx('Fungua Droo Mpya ya Leo')}
         maxWidth="max-w-sm"
       >
         <p className="text-xs text-gray-500 mb-3">
-          Weka float ya kuanzia asubuhi.
+          {tx('Weka float ya kuanzia asubuhi.')}
         </p>
 
         <form onSubmit={handleOpenRegisterSubmit} className="space-y-3">
@@ -627,12 +642,12 @@ export const AdminAuditScreen: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Maelezo (Hiari):</label>
+            <label className="text-xs font-bold text-gray-700 block mb-1">{tx('Maelezo (Hiari):')}</label>
             <input
               type="text"
               value={openingNotes}
               onChange={e => setOpeningNotes(e.target.value)}
-              placeholder="Mf. Noti za 10,000 na sarafu za chenji"
+              placeholder={tx('Mf. Noti za 10,000 na sarafu za chenji')}
               className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:border-emerald-500 focus:outline-hidden"
             />
           </div>
@@ -643,13 +658,13 @@ export const AdminAuditScreen: React.FC = () => {
               onClick={() => setShowOpenRegisterModal(false)}
               className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl"
             >
-              Ghairi
+              {tx('Ghairi')}
             </button>
             <button
               type="submit"
               className="px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-xs"
             >
-              Fungua Droo
+              {tx('Fungua Droo')}
             </button>
           </div>
         </form>
