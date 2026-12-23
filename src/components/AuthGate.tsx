@@ -15,6 +15,9 @@ import {
 
 type GateState = 'checking' | 'ready' | 'setup' | 'conflict' | 'error';
 
+/** Both languages are kept so the message follows a language switch on screen. */
+type LocalizedText = { sw: string; en: string };
+
 /** The gate renders before ShopProvider, so it reads the saved language itself. */
 const useGateLanguage = () => {
   const [language, setLanguageState] = useState<Language>(() => {
@@ -54,7 +57,7 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
   const [gateState, setGateState] = useState<GateState>('checking');
   const [deviceHasData, setDeviceHasData] = useState(false);
   const [remoteState, setRemoteState] = useState<BusinessState | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<LocalizedText | null>(null);
   const [busy, setBusy] = useState(false);
   const [retryIndex, setRetryIndex] = useState(0);
 
@@ -67,7 +70,7 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
 
     let active = true;
     setGateState('checking');
-    setError('');
+    setError(null);
     setDeviceHasData(hasSavedBusinessState());
 
     loadCloudBusinessState(session.user.id)
@@ -95,10 +98,10 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
           setGateState('ready');
           return;
         }
-        setError(tt(
-          'Imeshindikana kupakua biashara yako iliyohifadhiwa.',
-          'Could not load your saved business.'
-        ));
+        setError({
+          sw: 'Imeshindikana kupakua biashara yako iliyohifadhiwa.',
+          en: 'Could not load your saved business.',
+        });
         setGateState('error');
       });
 
@@ -108,7 +111,7 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
   const startBusiness = async (importDevice: boolean) => {
     if (!session) return;
     setBusy(true);
-    setError('');
+    setError(null);
     try {
       const state = importDevice ? localStateToCloudSnapshot() : emptyBusinessState();
       await saveCloudBusinessState(session.user.id, state);
@@ -116,10 +119,10 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
       localStorage.removeItem('dukeflow_cloud_dirty');
       setGateState('ready');
     } catch {
-      setError(tt(
-        'Imeshindikana kuhifadhi chaguo lako. Angalia mtandao kisha ujaribu tena.',
-        'Could not save your choice. Check your connection and try again.'
-      ));
+      setError({
+        sw: 'Imeshindikana kuhifadhi chaguo lako. Angalia mtandao kisha ujaribu tena.',
+        en: 'Could not save your choice. Check your connection and try again.',
+      });
     } finally {
       setBusy(false);
     }
@@ -128,7 +131,7 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
   const chooseVersion = async (useCloud: boolean) => {
     if (!session || !remoteState) return;
     setBusy(true);
-    setError('');
+    setError(null);
     try {
       if (useCloud) {
         writeLocalBusinessState(remoteState);
@@ -139,10 +142,10 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
       }
       setGateState('ready');
     } catch {
-      setError(tt(
-        'Imeshindikana kuhifadhi mabadiliko. Angalia mtandao kisha ujaribu tena.',
-        'Could not save your changes. Check your connection and try again.'
-      ));
+      setError({
+        sw: 'Imeshindikana kuhifadhi mabadiliko. Angalia mtandao kisha ujaribu tena.',
+        en: 'Could not save your changes. Check your connection and try again.',
+      });
     } finally {
       setBusy(false);
     }
@@ -214,7 +217,7 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
               {tt('Unda biashara tupu', 'Create an empty business')}
             </button>
           )}
-          {error && <p role="alert" className="text-sm text-red-600 mt-4">{error}</p>}
+          {error && <p role="alert" className="text-sm text-red-600 mt-4">{tt(error.sw, error.en)}</p>}
         </section>
       </div>
     );
@@ -241,7 +244,7 @@ export const AuthGate: React.FC<React.PropsWithChildren> = ({ children }) => {
               {tt('Tumia nakala iliyohifadhiwa kwenye akaunti', 'Use the account’s saved copy')}
             </button>
           </div>
-          {error && <p role="alert" className="text-sm text-red-600 mt-4">{error}</p>}
+          {error && <p role="alert" className="text-sm text-red-600 mt-4">{tt(error.sw, error.en)}</p>}
         </section>
       </div>
     );
@@ -262,14 +265,14 @@ const LoginScreen: React.FC = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [resending, setResending] = useState(false);
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  const [message, setMessage] = useState<LocalizedText | null>(null);
+  const [error, setError] = useState<LocalizedText | null>(null);
   const [needsConfirmation, setNeedsConfirmation] = useState(false);
 
   const switchMode = (next: 'login' | 'signup') => {
     setMode(next);
-    setError('');
-    setMessage('');
+    setError(null);
+    setMessage(null);
     setNeedsConfirmation(false);
     setConfirmPassword('');
   };
@@ -277,12 +280,12 @@ const LoginScreen: React.FC = () => {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (busy) return;
-    setMessage('');
-    setError('');
+    setMessage(null);
+    setError(null);
     setNeedsConfirmation(false);
 
     if (mode === 'signup' && password !== confirmPassword) {
-      setError(tt('Maneno ya siri hayafanani.', 'The passwords do not match.'));
+      setError({ sw: 'Maneno ya siri hayafanani.', en: 'The passwords do not match.' });
       return;
     }
 
@@ -295,39 +298,42 @@ const LoginScreen: React.FC = () => {
         if (hasSession) {
           // Confirmation is off on this project, so the new account is already
           // signed in; the gate now offers first-time setup.
-          setMessage('');
+          setMessage(null);
         } else {
-          setMessage(tt(
-            'Akaunti imeundwa. Fungua barua pepe yetu ukamilishe uthibitisho, kisha uingie.',
-            'Account created. Check your email to confirm it, then sign in.'
-          ));
+          setMessage({
+            sw: 'Akaunti imeundwa. Fungua barua pepe yetu ukamilishe uthibitisho, kisha uingie.',
+            en: 'Account created. Check your email to confirm it, then sign in.',
+          });
           switchMode('login');
         }
       }
     } catch (err: any) {
       const raw = err?.message || '';
       if (/already registered|already exists|user already/i.test(raw)) {
-        setError(tt(
-          'Barua pepe hii tayari ina akaunti. Ingia badala yake.',
-          'This email already has an account. Sign in instead.'
-        ));
+        setError({
+          sw: 'Barua pepe hii tayari ina akaunti. Ingia badala yake.',
+          en: 'This email already has an account. Sign in instead.',
+        });
         setMode('login');
       } else if (/email not confirmed|not confirmed|confirm your email/i.test(raw)) {
         setNeedsConfirmation(true);
-        setError(tt(
-          'Barua pepe hii haijathibitishwa bado. Fungua kiungo tulichokutumia, kisha uingie.',
-          'This email hasn’t been confirmed yet. Open the confirmation link we emailed you, then sign in.'
-        ));
+        setError({
+          sw: 'Barua pepe hii haijathibitishwa bado. Fungua kiungo tulichokutumia, kisha uingie.',
+          en: 'This email hasn’t been confirmed yet. Open the confirmation link we emailed you, then sign in.',
+        });
       } else if (/password/i.test(raw) && /(?=.*6|short|least)/i.test(raw)) {
-        setError(tt(
-          'Neno la siri liwe na herufi 6 au zaidi.',
-          'Use a password with at least 6 characters.'
-        ));
+        setError({
+          sw: 'Neno la siri liwe na herufi 6 au zaidi.',
+          en: 'Use a password with at least 6 characters.',
+        });
+      } else if (raw) {
+        // Server text has one form only; show it as it is in both languages.
+        setError({ sw: raw, en: raw });
       } else {
-        setError(raw || tt(
-          'Kuingia kumeshindikana. Angalia barua pepe na neno la siri.',
-          'Sign-in failed. Check your email and password.'
-        ));
+        setError({
+          sw: 'Kuingia kumeshindikana. Angalia barua pepe na neno la siri.',
+          en: 'Sign-in failed. Check your email and password.',
+        });
       }
     } finally {
       setBusy(false);
@@ -337,18 +343,19 @@ const LoginScreen: React.FC = () => {
   const handleResend = async () => {
     if (!email.trim() || resending) return;
     setResending(true);
-    setError('');
+    setError(null);
     try {
       await resendConfirmation(email.trim());
-      setMessage(tt(
-        `Barua pepe ya uthibitisho imetumwa kwa ${email.trim()}. Fungua kiungo, kisha uingie.`,
-        `Confirmation email sent to ${email.trim()}. Open the link, then sign in.`
-      ));
+      setMessage({
+        sw: `Barua pepe ya uthibitisho imetumwa kwa ${email.trim()}. Fungua kiungo, kisha uingie.`,
+        en: `Confirmation email sent to ${email.trim()}. Open the link, then sign in.`,
+      });
     } catch (err: any) {
-      setError(err?.message || tt(
-        'Imeshindikana kutuma barua pepe ya uthibitisho. Jaribu tena baada ya muda.',
-        'Could not resend the confirmation email. Try again shortly.'
-      ));
+      const raw = err?.message || '';
+      setError(raw ? { sw: raw, en: raw } : {
+        sw: 'Imeshindikana kutuma barua pepe ya uthibitisho. Jaribu tena baada ya muda.',
+        en: 'Could not resend the confirmation email. Try again shortly.',
+      });
     } finally {
       setResending(false);
     }
@@ -419,7 +426,7 @@ const LoginScreen: React.FC = () => {
           )}
           {error && (
             <div>
-              <p role="alert" className="text-sm text-red-600">{error}</p>
+              <p role="alert" className="text-sm text-red-600">{tt(error.sw, error.en)}</p>
               {needsConfirmation && (
                 <button type="button" onClick={handleResend} disabled={resending || busy} className="mt-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 disabled:opacity-60 text-emerald-700 font-semibold px-4 py-2 text-sm">
                   {resending ? tt('Inatuma…', 'Sending…') : tt('Tuma tena barua pepe ya uthibitisho', 'Resend confirmation email')}
@@ -427,7 +434,7 @@ const LoginScreen: React.FC = () => {
               )}
             </div>
           )}
-          {message && <p role="status" className="text-sm text-emerald-700 bg-emerald-50 rounded-xl p-3">{message}</p>}
+          {message && <p role="status" className="text-sm text-emerald-700 bg-emerald-50 rounded-xl p-3">{tt(message.sw, message.en)}</p>}
           <button disabled={busy} className="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold px-4 py-3 flex items-center justify-center gap-2">
             {busy ? <LoaderCircle className="w-4 h-4 animate-spin" /> : mode === 'login' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
             {mode === 'login' ? tt('Ingia', 'Sign in') : tt('Unda akaunti', 'Create account')}
